@@ -46,21 +46,21 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .bubble{position:relative;background:var(--sky-soft);color:var(--ink);border-radius:16px;padding:10px 13px;font-size:14px;line-height:1.45;font-weight:600;margin:0 2px}
 .bubble:after{content:"";position:absolute;left:54%;bottom:-8px;border:8px solid transparent;border-top-color:var(--sky-soft);border-bottom:0}
 .bubble em{display:block;font-style:normal;font-size:11px;color:var(--sky);font-weight:700;margin-bottom:2px}
-.room{position:relative;width:100%;aspect-ratio:1281/1227;margin:2px 0 8px;border-radius:18px;overflow:hidden}
+.room{position:relative;width:100%;aspect-ratio:1334/1179;margin:2px 0 8px;border-radius:18px;overflow:hidden}
 .room img{position:absolute;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .rbg{left:0;top:0;width:100%;height:100%}
 .room .hs,.room .duck{position:absolute;border-radius:14px;padding:0}
 .room .hs:active,.room .duck:active{background:rgba(255,255,255,.18)}
-.room .hs[aria-label^="지구본"]{z-index:2}.room .duck{z-index:3}
+.room .hs[aria-label^="스탠드"]{z-index:2}.room .duck{z-index:3}
 /* 흥얼흥얼: 머리만 위로 살짝 늘었다 줄었다 (아래 기준이라 원본이 비치지 않음) */
 .head{z-index:2;transform-origin:50% 100%;animation:hum 1.8s ease-in-out infinite}
 @keyframes hum{0%,100%{transform:scaleY(1)}20%{transform:scaleY(1.02)}40%{transform:scaleY(1.004)}60%{transform:scaleY(1.018)}80%{transform:scaleY(1.002)}}
 .note{position:absolute;z-index:4;font-size:clamp(14px,4.6vw,22px);font-weight:800;opacity:0;pointer-events:none;
   text-shadow:0 2px 0 #fff,0 0 6px rgba(255,255,255,.8);animation:float 3.6s ease-out infinite}
-.note.n1{left:46%;top:40%;color:#6DAA5F}
-.note.n2{left:56%;top:33%;color:#E8A23A;animation-delay:.9s}
-.note.n3{left:42%;top:36%;color:#5F95F8;animation-delay:1.8s}
-.note.n4{left:62%;top:38%;color:#E58A7A;animation-delay:2.7s}
+.note.n1{left:36%;top:46%;color:#6DAA5F}
+.note.n2{left:61%;top:40%;color:#E8A23A;animation-delay:.9s}
+.note.n3{left:39%;top:39%;color:#5F95F8;animation-delay:1.8s}
+.note.n4{left:64%;top:47%;color:#E58A7A;animation-delay:2.7s}
 @keyframes float{
   0%{opacity:0;transform:translate(0,6px) rotate(-10deg) scale(.7)}
   15%{opacity:1}
@@ -180,20 +180,20 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
     <div class="room-h"><b>오늘의 방</b><span>물건을 누르면 그 일로 데려다줘요</span></div>
     <div class="bubble"><em id="greet">안녕하세요</em><span id="message">오늘도 같이 챙겨요!</span></div>
     <div class="room" id="room">
-      <img class="rbg" id="roomBg" src="room/room.webp" alt="원목 가구와 화분이 있는 비서실에서 오리가 의자에 앉아 노트북을 치는 모습">
-      <button class="hs" style="left:20.69%;top:14.67%;width:19.52%;height:32.19%" data-go="today" aria-label="창문 · 오늘"></button>
-      <button class="hs" style="left:11.55%;top:33.58%;width:6.79%;height:12.71%" data-go="schedule" aria-label="달력 · 일정"></button>
-      <button class="hs" style="left:52.46%;top:11.00%;width:7.81%;height:13.85%" data-go="routine" aria-label="액자 · 루틴"></button>
-      <button class="hs" style="left:63.08%;top:13.45%;width:27.63%;height:25.84%" data-go="tasks" aria-label="선반 · 할 일"></button>
-      <button class="hs" style="left:69.87%;top:48.90%;width:23.58%;height:22.66%" data-go="tasks" aria-label="서랍장 · 할 일"></button>
-      <button class="hs" style="left:71.43%;top:41.56%;width:6.64%;height:8.56%" data-go="schedule" data-upcoming="1" aria-label="지구본 · 다가오는 일정"></button>
-      <button class="hs" style="left:10.77%;top:56.64%;width:11.71%;height:15.08%" data-go="routine" aria-label="화분 · 루틴"></button>
-      <button class="hs" style="left:45.67%;top:70.09%;width:14.29%;height:20.54%" data-go="schedule" data-upcoming="1" aria-label="협탁 · 일정"></button>
-      <button class="hs" style="left:34.74%;top:48.49%;width:30.44%;height:28.12%" data-go="tasks" aria-label="책상 · 할 일"></button>
-      <button class="duck" data-go="tasks" aria-label="오리 비서 · 할 일" style="left:46.84%;top:34.64%;width:20.30%;height:22.41%"></button>
-      <img class="head" id="roomHead" src="room/duck-head.webp" alt="" style="left:46.06%;top:32.60%;width:21.86%;height:17.93%">
+      <img class="rbg" id="roomBg" src="room/room.webp" alt="햇살 드는 원목 비서실에서 오리가 의자에 앉아 노트북을 치는 모습">
+      <button class="hs" style="left:10.87%;top:7.21%;width:25.26%;height:44.95%" data-go="today" aria-label="창문 · 오늘"></button>
+      <button class="hs" style="left:38.61%;top:9.75%;width:10.49%;height:21.63%" data-go="schedule" aria-label="액자 · 일정"></button>
+      <button class="hs" style="left:52.47%;top:4.66%;width:35.68%;height:34.86%" data-go="tasks" aria-label="선반 · 할 일"></button>
+      <button class="hs" style="left:60.87%;top:41.14%;width:28.79%;height:29.26%" data-go="tasks" aria-label="서랍장 · 할 일"></button>
+      <button class="hs" style="left:25.49%;top:41.98%;width:10.19%;height:16.20%" data-go="routine" aria-label="스탠드 · 루틴"></button>
+      <button class="hs" style="left:4.65%;top:53.44%;width:15.44%;height:22.48%" data-go="routine" aria-label="화분 · 루틴"></button>
+      <button class="hs" style="left:77.21%;top:56.66%;width:17.09%;height:27.14%" data-go="schedule" data-upcoming="1" aria-label="협탁 · 다가오는 일정"></button>
+      <button class="hs" style="left:18.74%;top:52.16%;width:42.88%;height:38.42%" data-go="tasks" aria-label="책상 · 할 일"></button>
+      <button class="duck" data-go="tasks" aria-label="오리 비서 · 할 일" style="left:39.36%;top:32.65%;width:23.76%;height:30.28%"></button>
+      <img class="head" id="roomHead" src="room/duck-head.webp" alt="" style="left:38.61%;top:31.81%;width:25.86%;height:22.73%">
       <span class="note n1">♪</span><span class="note n2">♫</span><span class="note n3">♬</span><span class="note n4">♪</span>
     </div>
+    
     
     <div class="chips" id="chips"></div>
   </section>
