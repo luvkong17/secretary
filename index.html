@@ -13,7 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="비서실">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="fonts/wanted-sans/WantedSansVariable.css">
 <style>
 :root{
   --bg:#F8F5EC; --card:#FFFDF8; --line:#ECE4D2; --ink:#2B2A26; --sub:#8C8676;
@@ -23,8 +23,10 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
-  -webkit-font-smoothing:antialiased;letter-spacing:-.01em;word-break:keep-all}
+  font-family:"Wanted Sans Variable","Wanted Sans",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  -webkit-font-smoothing:antialiased;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden}
+.tx{min-width:0}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .wrap{max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 40px)}
 
@@ -33,20 +35,21 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .avatar{width:56px;height:56px;border-radius:50%;background:var(--sky);overflow:hidden;flex:none;
   box-shadow:0 0 0 3px #fff,0 4px 12px rgba(95,149,248,.35)}
 .avatar{background:linear-gradient(#8DB6FF,#5F95F8)}.avatar img{width:100%;height:100%;object-fit:contain;transform:scale(.78) translateY(6%)}
-.head h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.03em}
+.head>div:nth-child(2){min-width:0}
+.head h1{margin:0;font-size:clamp(18px,5.6vw,22px);font-weight:800;letter-spacing:-.03em}
 .head p{margin:2px 0 0;font-size:13px;color:var(--sub)}
 .clock{margin-left:auto;text-align:right;flex:none}
 .clock small{display:block;font-size:12px;color:var(--sub)}
-.clock b{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.clock b{font-size:clamp(19px,6vw,24px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 
 /* room */
-.roomcard{background:#FFFDF8;border:1.5px solid var(--line);border-radius:28px;padding:16px 14px 14px;box-shadow:0 6px 18px rgba(120,100,60,.06)}
+.roomcard{background:linear-gradient(180deg,#FFFCF5,#FBF4E6);border:1.5px solid var(--line);border-radius:28px;padding:16px 14px 14px;box-shadow:0 6px 18px rgba(120,100,60,.06)}
 .room-h{display:flex;align-items:baseline;gap:8px;margin:0 4px 10px}
 .room-h b{font-size:17px;font-weight:800}.room-h span{font-size:12.5px;color:var(--sub)}
 .bubble{position:relative;background:var(--sky-soft);color:var(--ink);border-radius:16px;padding:10px 13px;font-size:14px;line-height:1.45;font-weight:600;margin:0 2px}
 .bubble:after{content:"";position:absolute;left:54%;bottom:-8px;border:8px solid transparent;border-top-color:var(--sky-soft);border-bottom:0}
 .bubble em{display:block;font-style:normal;font-size:11px;color:var(--sky);font-weight:700;margin-bottom:2px}
-.room{position:relative;width:100%;aspect-ratio:1334/1179;margin:2px 0 8px;border-radius:18px;overflow:hidden}
+.room{position:relative;width:100%;aspect-ratio:1334/1179;margin:2px 0 8px}
 .room img{position:absolute;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .rbg{left:0;top:0;width:100%;height:100%}
 .room .hs,.room .duck{position:absolute;border-radius:14px;padding:0}
@@ -75,7 +78,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 /* tabs */
 .tabs{position:sticky;top:0;z-index:5;margin:16px -18px 14px;padding:8px 18px 10px;background:linear-gradient(var(--bg) 80%,rgba(248,245,236,0))}
 .tabs-in{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#EFEADC;border-radius:18px;padding:4px}
-.tab{padding:10px 0;border-radius:14px;font-size:14px;font-weight:700;color:var(--sub);transition:.2s}
+.tab{padding:10px 0;border-radius:14px;font-size:clamp(12px,3.6vw,14px);white-space:nowrap;font-weight:700;color:var(--sub);transition:.2s}
 .tab.on{background:var(--green);color:#fff;box-shadow:0 3px 10px rgba(68,122,59,.3)}
 
 .card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
@@ -165,12 +168,21 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 [hidden]{display:none!important}
 .t-note{margin:0 0 10px}
 .t-table{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 10px;background:#fff}
-.t-tr{display:grid;grid-template-columns:auto auto 1fr;gap:4px 10px;align-items:baseline;padding:10px 12px;border-top:1px solid var(--line)}
+.t-tr{display:grid;grid-template-columns:minmax(52px,auto) auto 1fr;gap:4px 10px;align-items:baseline;padding:10px 12px;border-top:1px solid var(--line)}
 .t-tr:first-child{border-top:0}.t-tr.hl{background:var(--gold-soft)}
 .t-tr b{font-weight:800;min-width:56px}.t-tr em{font-style:normal;font-weight:800;color:var(--green)}
 .t-tr span{text-align:right;font-size:12.5px;color:var(--sub)}
 .t-ul{margin:0;padding-left:18px}.t-ul li{margin:4px 0}.t-ul li::marker{color:#9CC48E}
 .t-ul b{font-weight:800;color:var(--ink)}
+.cat-bar{display:flex;gap:6px;overflow-x:auto;margin:14px -18px 4px;padding:2px 18px 6px;scrollbar-width:none}
+.cat-bar::-webkit-scrollbar{display:none}
+.cat-c{flex:none;padding:8px 13px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-size:13.5px;font-weight:700;color:var(--sub);white-space:nowrap}
+.cat-c b{font-weight:800;margin-left:3px;color:var(--ink)}
+.cat-c.on{background:var(--green);border-color:var(--green);color:#fff}.cat-c.on b{color:#fff}
+.cat-h{display:flex;align-items:center;gap:6px;margin:18px 4px 8px;font-size:15px;font-weight:800}
+.cat-h span{font-size:12px;font-weight:700;color:var(--sub);background:#EFEADC;border-radius:99px;padding:2px 8px}
+.cat-tag{display:inline-block;font-size:11px;font-weight:700;color:var(--sub);background:#F3EEE1;border-radius:6px;padding:1px 6px;margin-right:4px;vertical-align:1px}
+@media (max-width:360px){.wrap{padding-left:14px;padding-right:14px}.tabs{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}.task .more{margin-left:0}.t-tr{grid-template-columns:1fr auto}.t-tr span{grid-column:1/-1;text-align:left}}
 /* edit */
 .edit{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:#F3EEE1;margin-left:2px}
 .edit:active{transform:scale(.9)}
@@ -277,7 +289,8 @@ textarea.fi{min-height:80px;resize:vertical;line-height:1.5}
     </section>
 
     <section data-panel="tasks" hidden>
-      <label class="search">🔍<input id="q" type="search" placeholder="찾는 일이 있나요? (샤넬, 항공권, 환불…)"></label>
+      <label class="search">🔍<input id="q" type="search" placeholder="찾는 일이 있나요? (항공권, 환불, 필라테스…)"></label>
+      <div class="cat-bar" id="catBar"></div>
       <div class="sec-t"><h2 id="taskCount"></h2><button id="expandAll">모두 펼치기</button></div>
       <button class="add-b" data-add="task">＋ 할 일 추가</button>
       <div id="taskList"></div>
@@ -400,7 +413,7 @@ function renderToday(){
   $('#todayEvents').innerHTML = evs.length ? evs.map(e => eventHTML(e, day)).join('') : '<div class="empty">오늘은 정해진 일정이 없어요 🫧</div>';
   $('#todayRoutines').innerHTML = routinesFor(day).map(r => routineHTML(r, s.ids.includes(r.id))).join('') || '<div class="card empty">루틴 탭에서 ＋ 루틴 추가로 만들어 보세요</div>';
   const live = data.tasks.filter(t => t.tone === 'watch' || t.tone === 'live').slice(0,3);
-  $('#todayTasks').innerHTML = live.map(taskHTML).join('');
+  $('#todayTasks').innerHTML = live.map(t => taskHTML(t, true)).join('');
 }
 function renderRoutines(){
   const day = ymd(today), s = routineStats(day), pct = s.total ? s.done/s.total*100 : 0;
@@ -442,21 +455,38 @@ function bullet(x){
   const i = x.indexOf(' · ');
   return i > 0 && i < 24 ? `<li><b>${esc(x.slice(0,i))}</b> · ${esc(x.slice(i+3))}</li>` : `<li>${esc(x)}</li>`;
 }
-function taskHTML(t){
+function taskHTML(t, showCat){
   const note = t.note ? `<p class="t-note">${esc(t.note)}</p>` : '';
   const table = (t.table||[]).length ? `<div class="t-table">${t.table.map(r => `<div class="t-tr ${r.highlight?'hl':''}"><b>${esc(r.name)}</b><em>${esc(r.price||'')}</em><span>${esc(r.info||'')}</span></div>`).join('')}</div>` : '';
   const list = (t.detail||[]).length ? `<ul class="t-ul">${t.detail.map(bullet).join('')}</ul>` : '';
   const more = (note || table || list) ? `<div class="more">${note}${table}${list}</div>` : '';
   return `<div class="card task ${esc(t.tone||'watch')} ${openAll&&more?'open':''}">
     <div class="row"><span class="ic">${esc(t.emoji||'📌')}</span>
-    <span class="tx"><b>${esc(t.title)}</b>${t.status?`<span class="chip">${esc(t.status)}</span>`:''}<small>${esc(t.desc||'')}</small></span>
+    <span class="tx"><b>${esc(t.title)}</b>${t.status?`<span class="chip">${esc(t.status)}</span>`:''}<small>${showCat?`<span class="cat-tag">${esc(catOf(t))}</span>`:''}${esc(t.desc||'')}</small></span>
     ${more?'<span class="arr">▶</span>':''}<span class="edit" data-edit="task" data-id="${esc(t.id)}" role="button" aria-label="할 일 수정">✏️</span></div>${more}</div>`;
 }
+let taskCat = store.get('taskCat', '전체');
+function catList(){
+  const list = (data.categories || []).map(c => ({ ...c }));
+  (data.tasks || []).forEach(t => { const n = t.category || '기타'; if (!list.some(c => c.name === n)) list.push({ name: n, emoji: '📌' }); });
+  return list;
+}
+const catOf = t => t.category || '기타';
 function renderTasks(){
   const q = $('#q').value.trim().toLowerCase();
-  const list = data.tasks.filter(t => !q || [t.title,t.desc,t.status,t.note,...(t.detail||[]),...(t.table||[]).map(r=>r.name+' '+r.info)].join(' ').toLowerCase().includes(q));
-  $('#taskCount').textContent = `${list.length}개의 일`;
-  $('#taskList').innerHTML = list.map(taskHTML).join('') || '<div class="card empty">찾는 일이 없어요</div>';
+  const match = t => !q || [t.title,t.desc,t.status,t.note,catOf(t),...(t.detail||[]),...(t.table||[]).map(r=>r.name+' '+r.info)].join(' ').toLowerCase().includes(q);
+  const cats = catList(), found = data.tasks.filter(match);
+  const used = cats.filter(c => found.some(t => catOf(t) === c.name));
+  if (taskCat !== '전체' && !used.some(c => c.name === taskCat)) taskCat = '전체';
+  $('#catBar').innerHTML = `<button class="cat-c ${taskCat==='전체'?'on':''}" data-cat="전체">전체<b>${found.length}</b></button>` +
+    used.map(c => `<button class="cat-c ${taskCat===c.name?'on':''}" data-cat="${esc(c.name)}">${esc(c.emoji)} ${esc(c.name)}<b>${found.filter(t => catOf(t)===c.name).length}</b></button>`).join('');
+  const groups = used.filter(c => taskCat === '전체' || c.name === taskCat);
+  const total = groups.reduce((n, c) => n + found.filter(t => catOf(t) === c.name).length, 0);
+  $('#taskCount').textContent = `${total}개의 일`;
+  $('#taskList').innerHTML = groups.map(c => {
+    const items = found.filter(t => catOf(t) === c.name);
+    return `<div class="cat-h">${esc(c.emoji)} ${esc(c.name)}<span>${items.length}</span></div>` + items.map(t => taskHTML(t)).join('');
+  }).join('') || '<div class="card empty">찾는 일이 없어요</div>';
   $('#expandAll').textContent = openAll ? '모두 접기' : '모두 펼치기';
 }
 function renderAll(){ tick(); renderRoom(); renderHeader(); renderToday(); renderRoutines(); renderSchedule(); renderTasks(); }
@@ -495,7 +525,7 @@ let sheetCtx = null;
 function openSheet(kind, id){
   const isR = kind === 'routine', list = isR ? data.routines : data.tasks;
   const cur = id ? list.find(i => i.id === id) : null;
-  const it = cur ? { ...cur } : (isR ? { emoji:'🌱', title:'', time:'', note:'' } : { emoji:'📌', title:'', status:'확인 필요', tone:'watch', desc:'', detail:[] });
+  const it = cur ? { ...cur } : (isR ? { emoji:'🌱', title:'', time:'', note:'' } : { emoji:'📌', title:'', status:'확인 필요', tone:'watch', desc:'', detail:[], category: taskCat !== '전체' ? taskCat : '기타' });
   sheetCtx = { kind, id: cur ? cur.id : (isR ? 'u' : 'ut') + Date.now().toString(36), it };
   $('#sheetTitle').textContent = (cur ? '' : '새 ') + (isR ? '루틴' : '할 일') + (cur ? ' 수정' : '');
   $('#sheetDel').hidden = !cur;
@@ -507,6 +537,8 @@ function openSheet(kind, id){
     <label class="fl">반복 요일</label><div class="opts" id="dayOpts">${[1,2,3,4,5,6,0].map(d => `<button type="button" class="opt ${days.includes(d)?'on':''}" data-d="${d}">${DOW[d]}</button>`).join('')}</div>`
   : `
     <label class="fl">제목</label><div class="frow"><input class="fi emoji" name="emoji" maxlength="4" value="${esc(it.emoji||'')}"><input class="fi" name="title" required placeholder="예: 필라테스 수업 예약" value="${esc(it.title)}"></div>
+    <label class="fl">카테고리</label><div class="opts" id="catOpts">${catList().map(c => `<button type="button" class="opt ${ (it.category||'기타')===c.name?'on':''}" data-catpick="${esc(c.name)}">${esc(c.emoji)} ${esc(c.name)}</button>`).join('')}</div>
+    <input class="fi" name="newcat" placeholder="새 카테고리 이름 (선택)" style="margin-top:8px">
     <label class="fl">상태</label><input class="fi" name="status" placeholder="예: 확인 필요" value="${esc(it.status||'')}">
     <div class="opts" style="margin-top:8px" id="statusOpts">${STATUS.map(x => `<button type="button" class="opt ${it.status===x?'on':''}" data-st="${x}">${x}</button>`).join('')}</div>
     <label class="fl">색깔</label><div class="opts" id="toneOpts">${TONES.map(([v,l]) => `<button type="button" class="opt t-${v} ${ (it.tone||'watch')===v?'on':''}" data-tone="${v}">${l}</button>`).join('')}</div>
@@ -522,6 +554,7 @@ $('#sheetBody').addEventListener('click', e => {
   const st = e.target.closest('[data-st]');
   if (st){ $('#sheet [name=status]').value = st.dataset.st; document.querySelectorAll('#statusOpts .opt').forEach(b => b.classList.toggle('on', b === st)); const map = {'완료':'done','메모':'memo'}; const tone = map[st.dataset.st] || 'watch';
     document.querySelectorAll('#toneOpts .opt').forEach(b => b.classList.toggle('on', b.dataset.tone === tone)); return; }
+  const cp = e.target.closest('[data-catpick]'); if (cp){ document.querySelectorAll('#catOpts .opt').forEach(b => b.classList.toggle('on', b === cp)); $('#sheet [name=newcat]').value=''; return; }
   const tn = e.target.closest('[data-tone]'); if (tn){ document.querySelectorAll('#toneOpts .opt').forEach(b => b.classList.toggle('on', b === tn)); }
 });
 $('#sheet').addEventListener('submit', e => {
@@ -537,6 +570,7 @@ $('#sheet').addEventListener('submit', e => {
   } else {
     const tone = (document.querySelector('#toneOpts .opt.on') || {}).dataset?.tone || 'watch';
     item = { ...sheetCtx.it, id: sheetCtx.id, emoji: v('emoji') || '📌', title: v('title'), status: v('status'), tone, desc: v('desc'), note: v('note'),
+      category: v('newcat') || (document.querySelector('#catOpts .opt.on') || {}).dataset?.catpick || (taskCat !== '전체' ? taskCat : '기타'),
       detail: v('detail').split('\n').map(x => x.trim()).filter(Boolean) };
   }
   saveItem(sheetCtx.kind, item); closeSheet();
@@ -585,6 +619,7 @@ document.addEventListener('click', e => {
     showTab(t);
     return document.querySelector('.tabs').scrollIntoView({behavior:'smooth'});
   }
+  const cc = e.target.closest('[data-cat]'); if (cc){ taskCat = cc.dataset.cat; store.set('taskCat', taskCat); return renderTasks(); }
   const ed = e.target.closest('[data-edit]'); if (ed){ e.stopPropagation(); return openSheet(ed.dataset.edit, ed.dataset.id); }
   const ad = e.target.closest('[data-add]'); if (ad) return openSheet(ad.dataset.add);
   const rt = e.target.closest('[data-rt]'); if (rt) return toggleRoutine(rt.dataset.rt);
