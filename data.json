@@ -1,0 +1,40 @@
+{
+  "owner": "연둥",
+  "assistant": "꽥 비서",
+  "updatedAt": "2026-12-12",
+  "message": "주말이에요! 오늘은 루틴 세 개만 가볍게 챙겨요 🫧",
+
+  "routines": [
+    { "id": "briefing", "emoji": "☀️", "title": "아침 브리핑 확인", "note": "날씨와 대기질만, 짧게", "time": "06:24" },
+    { "id": "ballet",   "emoji": "🩰", "title": "발레 스트레칭",   "note": "10분이라도 OK", "time": "저녁" },
+    { "id": "jaw",      "emoji": "😌", "title": "턱 힘 빼기",       "note": "생각날 때마다 체크", "time": "수시로" }
+  ],
+
+  "schedule": [
+    { "title": "아침 브리핑", "emoji": "☀️", "time": "06:24", "repeat": "daily", "note": "서울 날씨·대기질" },
+    { "title": "출근",       "emoji": "🏢", "time": "10:00", "repeat": "weekly", "days": [1, 2, 3, 4, 5] },
+    { "title": "퇴근",       "emoji": "🏠", "time": "19:00", "repeat": "weekly", "days": [1, 2, 3, 4, 5] },
+    { "title": "일본 여행 (나고야, 검토 중)", "emoji": "✈️", "start": "2027-01-19", "end": "2027-01-21", "note": "항공권 알아보는 중" }
+  ],
+
+  "tasks": [
+    { "emoji": "💄", "title": "샤넬 르 루쥬 듀오 재입고", "status": "감시 중", "tone": "watch",
+      "desc": "174 엔들리스 핑크 1순위 · 네 곳 보고 있어요", "detail": ["재입고 알림 오면 바로 결제하기"] },
+    { "emoji": "✈️", "title": "2027년 1월 일본 여행", "status": "검토 중", "tone": "watch",
+      "desc": "후보 도시 최저가 뽑아 뒀어요 · 날짜·박수 정하면 다시 조회", "detail": ["나고야 1/19~21 2박3일 유력"] },
+    { "emoji": "☀️", "title": "매일 06:24 서울 아침 브리핑", "status": "운영 중", "tone": "live",
+      "desc": "날씨와 대기질만, 짧게" },
+    { "emoji": "🎡", "title": "시부야스카이 환불", "status": "정산 대기", "tone": "watch",
+      "desc": "예매처 취소 완료 · 카드로 넘어오는 중" },
+    { "emoji": "🔑", "title": "연결 기다리는 두 가지", "status": "대기", "tone": "watch",
+      "desc": "캐치테이블 로그인 확인 · GitHub 연결" },
+    { "emoji": "🛍️", "title": "네이버페이 후기 포인트", "status": "보류", "tone": "watch",
+      "desc": "4,050원 · 텍스트로 갈지 사진 후기로 갈지 기다리는 중" },
+    { "emoji": "🩰", "title": "요즘 챙기는 것", "status": "메모", "tone": "memo",
+      "desc": "발레 · 턱 힘 빼기" },
+    { "emoji": "💇", "title": "생활 메모", "status": "메모", "tone": "memo",
+      "desc": "요닝 청담점 단골 · 아침은 날씨만" },
+    { "emoji": "🧳", "title": "지난 도쿄 여행", "status": "완료", "tone": "done",
+      "desc": "11월 24일 ~ 27일 · 다녀왔어요" }
+  ]
+}
