@@ -545,7 +545,7 @@ function renderRoom(){
     room.dataset.mode = mode;
     const sfx = mode === 'day' ? '' : '-' + mode;
     $('#roomBg').src = `room/room${sfx}.webp`;
-    $('#roomHead').src = mode === 'dusk' ? 'room/duck-head-dusk.webp' : 'room/duck-head.webp';
+    $('#roomHead').src = `room/duck-head${sfx}.webp`;
   }
   const chips = data.roomChips || [];
   $('#chips').innerHTML = chips.map(c => `<button class="chip-b" data-go="${esc(c.go||'today')}"${c.day?` data-day-go="${esc(c.day)}"`:''}${c.q?` data-q="${esc(c.q)}"`:''}>${esc(c.emoji||'')} ${esc(c.label)}</button>`).join('');
