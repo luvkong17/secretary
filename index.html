@@ -155,7 +155,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;margin-left:6px;vertical-align:2px;background:var(--gold-soft);color:var(--gold)}
 .live .chip{background:var(--green-soft);color:var(--green)}.memo .chip{background:var(--rose-soft);color:var(--rose)}.done .chip{background:var(--gray-soft);color:var(--gray)}
 .done .tx b{color:var(--gray)}
-.task .more{display:none;margin:12px 0 0 58px;padding:10px 12px;background:#F6F2E7;border-radius:12px;font-size:13px;line-height:1.6}
+.task .more{display:none;margin:12px 0 2px 58px;font-size:14px;line-height:1.6;color:#4A463D}
 .task.open .more{display:block}
 .task .arr{color:#C9C2AE;font-size:12px;transition:.2s}.task.open .arr{transform:rotate(90deg)}
 
@@ -163,6 +163,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .foot i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#5DA34E;margin-right:5px;vertical-align:1px}
 .err{background:var(--rose-soft);color:var(--rose);border-radius:16px;padding:14px;font-size:13px;line-height:1.5;margin-top:14px}
 [hidden]{display:none!important}
+.t-note{margin:0 0 10px}
+.t-table{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 10px;background:#fff}
+.t-tr{display:grid;grid-template-columns:auto auto 1fr;gap:4px 10px;align-items:baseline;padding:10px 12px;border-top:1px solid var(--line)}
+.t-tr:first-child{border-top:0}.t-tr.hl{background:var(--gold-soft)}
+.t-tr b{font-weight:800;min-width:56px}.t-tr em{font-style:normal;font-weight:800;color:var(--green)}
+.t-tr span{text-align:right;font-size:12.5px;color:var(--sub)}
+.t-ul{margin:0;padding-left:18px}.t-ul li{margin:4px 0}.t-ul li::marker{color:#9CC48E}
+.t-ul b{font-weight:800;color:var(--ink)}
 /* edit */
 .edit{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:#F3EEE1;margin-left:2px}
 .edit:active{transform:scale(.9)}
@@ -430,8 +438,15 @@ function renderSchedule(){
       <span class="tx"><b>${esc(e.title)}</b><small>${esc(when)}</small></span><span class="dday">${ongoing?'진행 중':dday(s)}</span></div>`;
   }).join('') : '<div class="card empty">예정된 일정이 없어요</div>';
 }
+function bullet(x){
+  const i = x.indexOf(' · ');
+  return i > 0 && i < 24 ? `<li><b>${esc(x.slice(0,i))}</b> · ${esc(x.slice(i+3))}</li>` : `<li>${esc(x)}</li>`;
+}
 function taskHTML(t){
-  const more = (t.detail||[]).length ? `<div class="more">${t.detail.map(esc).join('<br>')}</div>` : '';
+  const note = t.note ? `<p class="t-note">${esc(t.note)}</p>` : '';
+  const table = (t.table||[]).length ? `<div class="t-table">${t.table.map(r => `<div class="t-tr ${r.highlight?'hl':''}"><b>${esc(r.name)}</b><em>${esc(r.price||'')}</em><span>${esc(r.info||'')}</span></div>`).join('')}</div>` : '';
+  const list = (t.detail||[]).length ? `<ul class="t-ul">${t.detail.map(bullet).join('')}</ul>` : '';
+  const more = (note || table || list) ? `<div class="more">${note}${table}${list}</div>` : '';
   return `<div class="card task ${esc(t.tone||'watch')} ${openAll&&more?'open':''}">
     <div class="row"><span class="ic">${esc(t.emoji||'📌')}</span>
     <span class="tx"><b>${esc(t.title)}</b>${t.status?`<span class="chip">${esc(t.status)}</span>`:''}<small>${esc(t.desc||'')}</small></span>
@@ -439,7 +454,7 @@ function taskHTML(t){
 }
 function renderTasks(){
   const q = $('#q').value.trim().toLowerCase();
-  const list = data.tasks.filter(t => !q || [t.title,t.desc,t.status,...(t.detail||[])].join(' ').toLowerCase().includes(q));
+  const list = data.tasks.filter(t => !q || [t.title,t.desc,t.status,t.note,...(t.detail||[]),...(t.table||[]).map(r=>r.name+' '+r.info)].join(' ').toLowerCase().includes(q));
   $('#taskCount').textContent = `${list.length}개의 일`;
   $('#taskList').innerHTML = list.map(taskHTML).join('') || '<div class="card empty">찾는 일이 없어요</div>';
   $('#expandAll').textContent = openAll ? '모두 접기' : '모두 펼치기';
@@ -496,7 +511,8 @@ function openSheet(kind, id){
     <div class="opts" style="margin-top:8px" id="statusOpts">${STATUS.map(x => `<button type="button" class="opt ${it.status===x?'on':''}" data-st="${x}">${x}</button>`).join('')}</div>
     <label class="fl">색깔</label><div class="opts" id="toneOpts">${TONES.map(([v,l]) => `<button type="button" class="opt t-${v} ${ (it.tone||'watch')===v?'on':''}" data-tone="${v}">${l}</button>`).join('')}</div>
     <label class="fl">한 줄 설명</label><input class="fi" name="desc" placeholder="카드에 보일 설명 (선택)" value="${esc(it.desc||'')}">
-    <label class="fl">자세한 메모</label><textarea class="fi" name="detail" placeholder="펼치면 보이는 메모 (줄마다 하나씩)">${esc((it.detail||[]).join('\n'))}</textarea>`;
+    <label class="fl">설명 문단</label><textarea class="fi" name="note" placeholder="펼치면 맨 위에 보이는 설명 (선택)">${esc(it.note||'')}</textarea>
+    <label class="fl">자세한 메모</label><textarea class="fi" name="detail" placeholder="줄마다 하나씩. '라벨 · 내용'으로 쓰면 라벨이 굵게 보여요">${esc((it.detail||[]).join('\n'))}</textarea>`;
   $('#sheetBg').classList.add('on');
   setTimeout(() => { if (!cur) $('#sheet [name=title]').focus(); }, 220);
 }
@@ -520,7 +536,7 @@ $('#sheet').addEventListener('submit', e => {
     if (days.length < 7) item.days = days;
   } else {
     const tone = (document.querySelector('#toneOpts .opt.on') || {}).dataset?.tone || 'watch';
-    item = { id: sheetCtx.id, emoji: v('emoji') || '📌', title: v('title'), status: v('status'), tone, desc: v('desc'),
+    item = { ...sheetCtx.it, id: sheetCtx.id, emoji: v('emoji') || '📌', title: v('title'), status: v('status'), tone, desc: v('desc'), note: v('note'),
       detail: v('detail').split('\n').map(x => x.trim()).filter(Boolean) };
   }
   saveItem(sheetCtx.kind, item); closeSheet();
