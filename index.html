@@ -210,7 +210,7 @@ textarea.fi{min-height:80px;resize:vertical;line-height:1.5}
 .sheet-act button{flex:1;padding:14px;border-radius:16px;font-weight:800;font-size:15px}
 .b-save{background:var(--green);color:#fff}.b-cancel{background:#EFEADC;color:var(--sub)}.b-del{background:var(--rose-soft);color:var(--rose);flex:.7!important}
 /* ---------- 가계부 ---------- */
-.mode{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#EFEADC;border-radius:18px;padding:4px;margin:0 0 14px}
+.mode{display:grid;grid-template-columns:1fr 1fr 44px;gap:4px;background:#EFEADC;border-radius:18px;padding:4px;margin:0 0 14px}
 .mode button{padding:10px 0;border-radius:14px;font-size:14.5px;font-weight:800;color:var(--sub)}
 .mode button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(120,100,60,.12)}
 .lg-hero{background:linear-gradient(135deg,#FFF3D1 0%,#FFFAEC 55%,#F6F1FF 100%);border-radius:26px;padding:20px 18px 18px;margin-bottom:12px;border:1.5px solid #F4E6C2}
@@ -293,6 +293,21 @@ textarea.fi{min-height:80px;resize:vertical;line-height:1.5}
 .lg-bottom button{font-size:12px;color:var(--sub);text-decoration:underline}
 .fx{font-size:12.5px;color:var(--sub);margin-top:6px}
 @media (max-width:360px){.lg-src,.lg-flt{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}.lg-bars{gap:2px}.lg-bar em{display:none}}
+/* 설정 · 백업 */
+.mode .gear{font-size:17px;padding:0;color:inherit}
+.set-box{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;font-size:13.5px;line-height:1.65}
+.set-box b{font-weight:800}
+.set-row{display:flex;justify-content:space-between;gap:8px}.set-row span:last-child{font-weight:700;color:var(--ink)}
+.set-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.set-btn{padding:16px 10px;border-radius:16px;background:#fff;border:1.5px solid var(--line);font-weight:800;font-size:14.5px;line-height:1.3}
+.set-btn small{display:block;font-size:11.5px;font-weight:600;color:var(--sub);margin-top:4px}
+.set-btn.pri{background:var(--green);border-color:var(--green);color:#fff}.set-btn.pri small{color:#E3F0DD}
+.set-btn:disabled{opacity:.5}
+.set-msg{font-size:13px;font-weight:700;min-height:18px;margin:6px 2px}
+.set-msg.err{color:var(--rose)}.set-msg.ok{color:var(--green)}
+.set-help{font-size:12.5px;color:var(--sub);line-height:1.6;margin:8px 2px 0}
+textarea.fi.code{font-family:ui-monospace,Menlo,monospace;font-size:11px;min-height:110px;word-break:break-all}
+.set-back{font-size:13px;color:var(--sub);margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -306,7 +321,7 @@ textarea.fi{min-height:80px;resize:vertical;line-height:1.5}
     <div class="clock"><small id="date"></small><b id="time"></b></div>
   </header>
 
-  <nav class="mode"><button data-mode="office" class="on">🏢 비서실</button><button data-mode="ledger">💰 가계부</button></nav>
+  <nav class="mode"><button data-mode="office" class="on">🏢 비서실</button><button data-mode="ledger">💰 가계부</button><button id="openSettings" class="gear" aria-label="설정">⚙️</button></nav>
 
   <div id="office">
   <section class="roomcard">
@@ -449,7 +464,7 @@ textarea.fi{min-height:80px;resize:vertical;line-height:1.5}
   </div>
 
   <div class="sheet-bg" id="sheetBg"><form class="sheet" id="sheet" autocomplete="off"><div class="grab"></div><h3 id="sheetTitle"></h3><div id="sheetBody"></div>
-    <div class="sheet-act"><button type="button" class="b-del" id="sheetDel">삭제</button><button type="button" class="b-cancel" id="sheetCancel">취소</button><button type="submit" class="b-save">저장</button></div></form></div>
+    <div class="sheet-act" id="sheetAct"><button type="button" class="b-del" id="sheetDel">삭제</button><button type="button" class="b-cancel" id="sheetCancel">취소</button><button type="submit" class="b-save">저장</button></div></form></div>
   <div class="err" id="err" hidden></div>
   <footer class="foot"><i></i><span id="footName">비서</span> · 내용 업데이트 <span id="updated">-</span></footer>
 </div>
@@ -691,7 +706,7 @@ function openSheet(kind, id){
   const it = cur ? { ...cur } : (isR ? { emoji:'🌱', title:'', time:'', note:'' } : { emoji:'📌', title:'', status:'확인 필요', tone:'watch', desc:'', detail:[], category: taskCat !== '전체' ? taskCat : '기타' });
   sheetCtx = { kind, id: cur ? cur.id : (isR ? 'u' : 'ut') + Date.now().toString(36), it };
   $('#sheetTitle').textContent = (cur ? '' : '새 ') + (isR ? '루틴' : '할 일') + (cur ? ' 수정' : '');
-  $('#sheetDel').hidden = !cur;
+  $('#sheetDel').hidden = !cur; $('#sheetAct').hidden = false;
   const days = it.days || [0,1,2,3,4,5,6];
   $('#sheetBody').innerHTML = isR ? `
     <label class="fl">이름</label><div class="frow"><input class="fi emoji" name="emoji" maxlength="4" value="${esc(it.emoji||'')}"><input class="fi" name="title" required placeholder="예: 물 1.5L 마시기" value="${esc(it.title)}"></div>
@@ -1085,7 +1100,7 @@ function openLedgerSheet(id){
   const it = row ? { ...(manual ? lgManual().find(m => m.id === id) : row) } : { date: ymd(today), merchant: '', amount: '', currency: 'KRW', rate: '', method: '현금', category: '외식', kind: 'spend', trip: '' };
   lgCtx = { id: id || 'm' + Date.now().toString(36), manual, it, row };
   $('#sheetTitle').textContent = !row ? '직접 입력' : manual ? '직접 입력 수정' : '내역 바로잡기';
-  $('#sheetDel').hidden = !(row && manual);
+  $('#sheetDel').hidden = !(row && manual); $('#sheetAct').hidden = false;
   const catOpts = Object.keys(LG_CATS).map(k => `<button type="button" class="opt ${(it.category || '기타') === k ? 'on' : ''}" data-lcat="${k}">${LG_CATS[k][0]} ${k}</button>`).join('');
   const kinds = manual ? [['spend', '실지출'], ['asset', '저축·자산이동']] : [['spend', '실지출'], ['asset', '저축·자산이동'], ['excluded', '제외'], ['dup', '중복']];
   const kindNow = row ? row.kind : it.kind || 'spend';
@@ -1136,7 +1151,7 @@ function saveLedgerSheet(){
 /* ---------- 화면 전환 ---------- */
 function setMode(m){
   const led = m === 'ledger';
-  document.querySelectorAll('.mode button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+  document.querySelectorAll('.mode [data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
   $('#office').hidden = led; $('#ledgerView').hidden = !led;
   store.set('mode', m);
   if (led){ if (lgKey) renderLedger(); else showLock(); } else if (lgKey) lockLedger();
@@ -1199,6 +1214,112 @@ $('#lgResetManual').onclick = () => { if (confirm('이 기기에 직접 입력�
 
 showTab(store.get('tab','today'));
 setMode(location.hash === '#ledger' ? 'ledger' : 'office');
+/* ================= 설정 · 백업 ================= */
+// 이 기기에만 있는 데이터(루틴 체크, 직접 고친 내용, 가계부 잠금 데이터)를 비밀번호로 암호화해 한 덩어리로 만들어요.
+const BK_SKIP = ['cache', 'ledgerCache'];
+function deviceKeys(){
+  const out = {};
+  try{ for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i);
+    if (k && k.startsWith(KEY) && !BK_SKIP.includes(k.slice(KEY.length))) out[k.slice(KEY.length)] = localStorage.getItem(k); } }catch(e){}
+  return out;
+}
+function deviceSummary(d){
+  const checks = Object.keys(d).filter(k => k.startsWith('routine:') && JSON.parse(d[k] || '[]').length).length;
+  let edits = 0; try{ const e = JSON.parse(d.edits || '{}'); ['routines', 'tasks'].forEach(k => { const b = e[k] || {}; edits += (b.added||[]).length + Object.keys(b.changed||{}).length + (b.removed||[]).length; }); }catch(e){}
+  return { checks, edits, ledger: !!d.lgPin };
+}
+let ghBackup;
+async function fetchGhBackup(){
+  try{ const r = await fetch('backup.json?t=' + Date.now(), { cache: 'no-store' }); ghBackup = r.ok ? await r.json() : null; }catch(e){ ghBackup = null; }
+  return ghBackup;
+}
+const fmtTime = iso => { const d = new Date(iso); return `${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+
+function openSettings(view = 'main'){
+  sheetCtx = { kind: 'settings' }; $('#sheetAct').hidden = true;
+  $('#sheetTitle').textContent = view === 'backup' ? '백업 복사' : view === 'restore' ? '백업 불러오기' : '설정';
+  const d = deviceKeys(), sm = deviceSummary(d);
+  const back = '<button type="button" class="set-back" data-set="main">‹ 설정으로</button>';
+  if (view === 'main'){
+    $('#sheetBody').innerHTML = `
+      <div class="set-box"><b>이 기기에만 저장된 것</b>
+        <div class="set-row"><span>루틴 체크 기록</span><span>${sm.checks}일</span></div>
+        <div class="set-row"><span>화면에서 고친 루틴·할 일</span><span>${sm.edits}건</span></div>
+        <div class="set-row"><span>가계부 (PIN 잠금)</span><span>${sm.ledger ? '있음' : '없음'}</span></div></div>
+      <div class="set-btns">
+        <button type="button" class="set-btn pri" data-set="backup">📦 백업 복사<small>이 기기 데이터를 잠가서 복사</small></button>
+        <button type="button" class="set-btn" data-set="restore">📥 백업 불러오기<small>GitHub 또는 붙여넣기</small></button>
+      </div>
+      <div class="set-box" id="ghInfo">GitHub 백업 확인 중…</div>
+      <p class="set-help">백업 복사로 나온 글자를 채팅에 붙여넣고 "백업해 줘"라고 하면 GitHub에 올려 둘게요. 폰을 바꾸거나 데이터가 지워져도 '백업 불러오기'로 되살릴 수 있어요.</p>
+      <div class="sheet-act"><button type="button" class="b-cancel" data-set="close">닫기</button></div>`;
+    fetchGhBackup().then(b => { const el = $('#ghInfo'); if (el) el.innerHTML = b ? `<b>GitHub 백업</b><div class="set-row"><span>마지막 백업</span><span>${fmtTime(b.createdAt)}</span></div>` : '<b>GitHub 백업</b><div>아직 올라간 백업이 없어요</div>'; });
+  } else if (view === 'backup'){
+    $('#sheetBody').innerHTML = back + `
+      <p class="set-help" style="margin-top:0">백업을 잠글 비밀번호를 정해 주세요. 가계부 PIN과 같아도 되지만, 더 긴 문구일수록 안전해요. <b>잊으면 백업을 풀 수 없어요.</b></p>
+      <label class="fl">백업 비밀번호</label><input class="fi" type="password" id="bkPw1" autocomplete="new-password" placeholder="6자리 이상">
+      <label class="fl">한 번 더</label><input class="fi" type="password" id="bkPw2" autocomplete="new-password">
+      <div class="set-msg" id="bkMsg"></div>
+      <button type="button" class="set-btn pri" style="width:100%" id="bkMake">잠가서 복사하기</button>
+      <div id="bkOut" hidden><label class="fl">백업 글자 (복사됐어요)</label><textarea class="fi code" id="bkText" readonly></textarea>
+        <button type="button" class="set-btn" style="width:100%;margin-top:8px" id="bkCopy">다시 복사</button>
+        <p class="set-help">이 글자를 채팅에 붙여넣고 <b>"백업해 줘"</b>라고 말해 주세요.</p></div>`;
+  } else {
+    $('#sheetBody').innerHTML = back + `
+      <div class="opts" id="rsSrc"><button type="button" class="opt on" data-rs="gh">GitHub 백업</button><button type="button" class="opt" data-rs="paste">직접 붙여넣기</button></div>
+      <div class="set-box" id="rsGh" style="margin-top:10px">확인 중…</div>
+      <div id="rsPasteBox" hidden><label class="fl">백업 글자</label><textarea class="fi code" id="rsText" placeholder="백업 복사로 받은 글자를 붙여넣어 주세요"></textarea></div>
+      <label class="fl">백업 비밀번호</label><input class="fi" type="password" id="rsPw" autocomplete="current-password">
+      <div class="set-msg" id="rsMsg"></div>
+      <button type="button" class="set-btn pri" style="width:100%" id="rsGo">불러오기</button>
+      <p class="set-help">불러오면 이 기기의 루틴 체크, 고친 내용, 가계부 잠금 데이터가 백업 내용으로 바뀌어요.</p>`;
+    fetchGhBackup().then(b => { const el = $('#rsGh'); if (el) el.innerHTML = b ? `GitHub 백업 · <b>${fmtTime(b.createdAt)}</b>` : 'GitHub에 올라간 백업이 아직 없어요. 직접 붙여넣기를 써 주세요.'; });
+  }
+  $('#sheetBg').classList.add('on');
+}
+async function makeBackup(){
+  const a = $('#bkPw1').value, b = $('#bkPw2').value, msg = $('#bkMsg');
+  if (a.length < 6){ msg.className = 'set-msg err'; return msg.textContent = '6자리 이상으로 정해 주세요'; }
+  if (a !== b){ msg.className = 'set-msg err'; return msg.textContent = '두 번 입력한 비밀번호가 달라요'; }
+  msg.className = 'set-msg'; msg.textContent = '잠그는 중…'; $('#bkMake').disabled = true;
+  try{
+    const salt = crypto.getRandomValues(new Uint8Array(16)), key = await deriveKey(a, salt, PIN_ITER);
+    const box = await seal(key, deviceKeys());
+    const out = JSON.stringify({ app: 'yd-secretary', v: 1, createdAt: new Date().toISOString(), iter: PIN_ITER, salt: b64e(salt), iv: box.iv, ct: box.ct });
+    $('#bkText').value = out; $('#bkOut').hidden = false;
+    try{ await navigator.clipboard.writeText(out); msg.className = 'set-msg ok'; msg.textContent = '복사됐어요! 채팅에 붙여넣어 주세요'; }
+    catch(e){ msg.className = 'set-msg ok'; msg.textContent = '아래 글자를 길게 눌러 전체 복사해 주세요'; }
+  }catch(e){ msg.className = 'set-msg err'; msg.textContent = '백업을 만들지 못했어요'; }
+  finally{ $('#bkMake').disabled = false; }
+}
+async function doRestore(){
+  const msg = $('#rsMsg'), pw = $('#rsPw').value, fromGh = document.querySelector('#rsSrc .opt.on').dataset.rs === 'gh';
+  let b;
+  try{ b = fromGh ? (ghBackup || await fetchGhBackup()) : JSON.parse($('#rsText').value.trim()); }catch(e){ b = null; }
+  if (!b || b.app !== 'yd-secretary'){ msg.className = 'set-msg err'; return msg.textContent = fromGh ? 'GitHub 백업이 없어요' : '백업 글자가 올바르지 않아요'; }
+  msg.className = 'set-msg'; msg.textContent = '푸는 중…'; $('#rsGo').disabled = true;
+  try{
+    const key = await deriveKey(pw, b64d(b.salt), b.iter || PIN_ITER);
+    const data = await unseal(key, { iv: b.iv, ct: b.ct });
+    if (!confirm(`${fmtTime(b.createdAt)} 백업으로 이 기기 데이터를 바꿀까요?`)){ msg.textContent = ''; return; }
+    try{ Object.keys(deviceKeys()).forEach(k => localStorage.removeItem(KEY + k)); Object.entries(data).forEach(([k, v]) => localStorage.setItem(KEY + k, v)); }catch(e){}
+    msg.className = 'set-msg ok'; msg.textContent = '불러왔어요! 새로 고칠게요';
+    setTimeout(() => location.reload(), 700);
+  }catch(e){ msg.className = 'set-msg err'; msg.textContent = '비밀번호가 맞지 않아요'; }
+  finally{ const g = $('#rsGo'); if (g) g.disabled = false; }
+}
+$('#openSettings').onclick = () => openSettings();
+$('#sheetBody').addEventListener('click', e => {
+  if (!sheetCtx || sheetCtx.kind !== 'settings') return;
+  const st = e.target.closest('[data-set]');
+  if (st){ if (st.dataset.set === 'close') return closeSheet(); return openSettings(st.dataset.set); }
+  if (e.target.closest('#bkMake')) return makeBackup();
+  if (e.target.closest('#bkCopy')){ const t = $('#bkText'); t.select(); navigator.clipboard?.writeText(t.value).catch(() => {}); $('#bkMsg').className = 'set-msg ok'; $('#bkMsg').textContent = '복사했어요'; return; }
+  const rs = e.target.closest('[data-rs]');
+  if (rs){ document.querySelectorAll('#rsSrc .opt').forEach(o => o.classList.toggle('on', o === rs)); $('#rsGh').hidden = rs.dataset.rs !== 'gh'; $('#rsPasteBox').hidden = rs.dataset.rs !== 'paste'; return; }
+  if (e.target.closest('#rsGo')) return doRestore();
+});
+
 load();
 setInterval(() => { tick(); renderRoom(); }, 20000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !sheetCtx) load(); });
