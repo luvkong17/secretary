@@ -273,8 +273,22 @@ textarea.fi{min-height:80px;resize:vertical;line-height:1.5}
 .lg-tx.k-excluded,.lg-tx.k-dup{opacity:.6}.lg-tx.k-excluded .amt span,.lg-tx.k-dup .amt span{text-decoration:line-through}
 .lg-tx .amt small.c-asset{color:#1F6F74}.lg-tx .amt small.c-excluded{color:#8C8676}.lg-tx .amt small.c-dup{color:#8C8676}.lg-tx .amt small.c-refund{color:#B4614E}
 .lg-rules{font-size:13px;line-height:1.65;color:#5A554A}.lg-rules li{margin:5px 0}.lg-rules b{color:var(--ink)}
-.lg-lock{text-align:center;padding:26px 18px}
-.lg-lock .fi{max-width:260px;margin:12px auto 8px;text-align:center}
+.lg-lock{text-align:center;padding:30px 10px 20px;background:linear-gradient(180deg,#FFF6DD,#FFFCF4);border:1.5px solid #F4E6C2;border-radius:26px}
+.pin-ic{font-size:34px}.pin-t{display:block;font-size:18px;font-weight:800;margin-top:6px}.pin-s{font-size:13.5px;color:var(--sub);margin:6px 0 18px}
+.pin-dots{display:flex;justify-content:center;gap:14px}
+.pin-dots i{width:14px;height:14px;border-radius:50%;background:#EADFC6;transition:.15s}
+.pin-dots i.on{background:#D9960F;transform:scale(1.1)}
+.pin-dots.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+.pin-err{color:var(--rose);font-size:13px;font-weight:700;min-height:20px;margin:12px 0 6px}
+.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:280px;margin:0 auto}
+.pin-pad button{height:58px;border-radius:18px;background:#fff;font-size:22px;font-weight:700;box-shadow:0 2px 0 rgba(120,100,60,.08);font-variant-numeric:tabular-nums}
+.pin-pad button:active{background:#FFF0C6;transform:scale(.96)}
+.pin-pad button:disabled{opacity:.5}
+.pin-reset{margin-top:16px;font-size:12.5px;color:var(--sub);text-decoration:underline}
+.lg-top{display:flex;align-items:center;justify-content:space-between}
+.lg-lockbtn{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#6B5A3A;box-shadow:0 2px 6px rgba(120,100,60,.12)}
+.lg-lockbtn:active{transform:scale(.92)}
 .lg-bottom{display:flex;justify-content:center;gap:14px;margin-top:8px}
 .lg-bottom button{font-size:12px;color:var(--sub);text-decoration:underline}
 .fx{font-size:12.5px;color:var(--sub);margin-top:6px}
@@ -374,17 +388,23 @@ textarea.fi{min-height:80px;resize:vertical;line-height:1.5}
   </main>
   </div>
   <div id="ledgerView" hidden>
-    <div id="lgLock" class="card lg-lock" hidden>
-      <div style="font-size:34px">🔒</div><b style="font-size:16px">가계부 잠금</b>
-      <p style="font-size:13px;color:var(--sub);margin:6px 0 0">가계부 비밀번호를 입력해 주세요</p>
-      <input class="fi" id="lgPw" type="password" autocomplete="current-password" placeholder="비밀번호">
-      <label style="font-size:12.5px;color:var(--sub)"><input type="checkbox" id="lgPwKeep"> 이 기기에서 기억하기</label><br>
-      <button class="b-save" id="lgUnlock" style="margin-top:12px;padding:12px 26px;border-radius:14px;font-weight:800">열기</button>
-      <p id="lgPwErr" style="color:var(--rose);font-size:13px" hidden>비밀번호가 맞지 않아요</p>
+    <div id="lgLock" class="lg-lock" hidden>
+      <div class="pin-ic">🔒</div>
+      <b class="pin-t" id="pinTitle">가계부 잠금</b>
+      <p class="pin-s" id="pinSub">6자리 PIN을 입력해 주세요</p>
+      <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="pin-err" id="pinErr">&nbsp;</p>
+      <div class="pin-pad" id="pinPad">
+        <button data-pk="1">1</button><button data-pk="2">2</button><button data-pk="3">3</button>
+        <button data-pk="4">4</button><button data-pk="5">5</button><button data-pk="6">6</button>
+        <button data-pk="7">7</button><button data-pk="8">8</button><button data-pk="9">9</button>
+        <span></span><button data-pk="0">0</button><button data-pk="del" aria-label="지우기">⌫</button>
+      </div>
+      <button class="pin-reset" id="pinReset">PIN을 잊었어요</button>
     </div>
     <div id="lgBody">
       <section class="lg-hero">
-        <div class="lg-eye"><span id="lgEye">2026 LEDGER</span></div>
+        <div class="lg-top"><div class="lg-eye"><span id="lgEye">2026 LEDGER</span></div><button class="lg-lockbtn" id="lgLockBtn" aria-label="가계부 잠그기"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M17 9V7a5 5 0 0 0-10 0v2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2Zm-8-2a3 3 0 0 1 6 0v2H9V7Z"/></svg></button></div>
         <h2><span id="lgYear">2026</span> <mark>가계부</mark></h2>
         <div class="lg-mrow"><button id="lgPrev" aria-label="이전 달">‹</button><b id="lgMonthLabel"></b><button id="lgNext" aria-label="다음 달">›</button></div>
         <p class="lg-range" id="lgRange"></p>
@@ -424,7 +444,7 @@ textarea.fi{min-height:80px;resize:vertical;line-height:1.5}
           <li><b>바로잡기</b> · 내역을 누르면 구분과 카테고리를 직접 바꿀 수 있어요</li>
         </ul>
       </section>
-      <div class="lg-bottom"><button id="lgBackup">직접 입력 내역 복사</button><button id="lgResetManual">직접 입력 모두 지우기</button></div>
+      <div class="lg-bottom"><button id="lgBackup">직접 입력 내역 복사</button><button id="lgResetManual">직접 입력 모두 지우기</button><button id="lgChangePin">PIN 바꾸기</button></div>
     </div>
   </div>
 
@@ -735,7 +755,7 @@ $('#sheetCancel').onclick = closeSheet;
 $('#sheetBg').addEventListener('click', e => { if (e.target.id === 'sheetBg') closeSheet(); });
 $('#sheetDel').onclick = () => {
   if (!sheetCtx) return;
-  if (sheetCtx.kind === 'ledger'){ if (confirm('이 내역을 삭제할까요?')){ store.set('ledgerManual', lgManual().filter(m => m.id !== lgCtx.id)); closeSheet(); renderLedger(); } return; }
+  if (sheetCtx.kind === 'ledger'){ if (confirm('이 내역을 삭제할까요?')){ setManual(lgManual().filter(m => m.id !== lgCtx.id)); closeSheet(); renderLedger(); } return; }
   const name = sheetCtx.it.title || '이 항목';
   if (confirm(`'${name}'을(를) 삭제할까요?`)){ deleteItem(sheetCtx.kind, sheetCtx.id); closeSheet(); }
 };
@@ -832,8 +852,22 @@ const man = n => (Math.abs(n) >= 10000 ? (n/10000).toFixed(n % 10000 === 0 || Ma
 
 let ledgerRaw = null, ledger = { transactions: [], rules: {} }, lgLoaded = false;
 let lgMonth = null, lgSrcSel = '전체', lgFltSel = '전체', lgHideSample = store.get('lgHideSample', false);
-const lgManual = () => store.get('ledgerManual', []);
-const lgOverride = () => store.get('ledgerOverride', {});
+/* PIN 잠금: PIN으로 만든 키(PBKDF2-SHA256 → AES-GCM)로 직접 입력 내역을 암호화해 이 기기에 보관해요. 키는 잠금을 풀었을 때만 메모리에 있어요. */
+const PIN_ITER = 600000;
+let lgKey = null, lgPin = null, vault = { manual: [], override: {} };
+const lgManual = () => vault.manual || [];
+const lgOverride = () => vault.override || {};
+const b64e = u => btoa(String.fromCharCode(...new Uint8Array(u)));
+const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function deriveKey(pin, salt, iter){
+  const k0 = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: iter, hash: 'SHA-256' }, k0, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function seal(key, obj){ const iv = crypto.getRandomValues(new Uint8Array(12)); const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(obj))); return { iv: b64e(iv), ct: b64e(ct) }; }
+async function unseal(key, box){ const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(box.iv) }, key, b64d(box.ct)); return JSON.parse(new TextDecoder().decode(pt)); }
+function saveVault(){ if (lgKey) seal(lgKey, vault).then(box => store.set('lgVault', box)); }
+function setManual(list){ vault.manual = list; saveVault(); }
+function setOverride(ov){ vault.override = ov; saveVault(); }
 
 function originOf(t){
   if (t.source === 'manual') return '현금·직접';
@@ -891,33 +925,65 @@ function lgStats(rows){
   return s;
 }
 
-async function loadLedger(){
+async function fetchLedger(){
   try{
     const res = await fetch('ledger.json?t=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) throw new Error(res.status);
     ledgerRaw = await res.json();
     store.set('ledgerCache', ledgerRaw);
   }catch(e){ ledgerRaw = store.get('ledgerCache', { transactions: [], rules: {} }); }
-  if (ledgerRaw && ledgerRaw.encrypted){
-    const kept = store.get('ledgerPw', null);
-    if (kept && await unlockLedger(kept, false)) return;
-    $('#lgLock').hidden = false; $('#lgBody').hidden = true; return;
-  }
-  ledger = ledgerRaw || { transactions: [], rules: {} }; lgLoaded = true; $('#lgLock').hidden = true; $('#lgBody').hidden = false; renderLedger();
 }
-// 암호화된 ledger.json: PBKDF2(SHA-256) + AES-GCM
-async function unlockLedger(pw, keep){
+async function openLedger(){
+  if (!ledgerRaw) await fetchLedger();
+  if (ledgerRaw.encrypted){
+    const fk = await deriveKey(lgPin, b64d(ledgerRaw.salt), ledgerRaw.iterations || PIN_ITER);
+    ledger = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(ledgerRaw.iv) }, fk, b64d(ledgerRaw.data))));
+  } else ledger = ledgerRaw;
+  lgLoaded = true; $('#lgLock').hidden = true; $('#lgBody').hidden = false; renderLedger();
+}
+/* PIN 화면: create(새로 만들기) → confirm(한 번 더) / unlock(열기) */
+let pinMode = 'unlock', pinBuf = '', pinFirst = '', pinBusy = false, pendingVault = null;
+function showLock(){
+  const hasPin = !!store.get('lgPin', null);
+  pinMode = hasPin ? 'unlock' : 'create'; pinBuf = ''; pinFirst = '';
+  $('#pinTitle').textContent = hasPin ? '가계부 잠금' : '가계부 PIN 만들기';
+  $('#pinSub').textContent = hasPin ? '6자리 PIN을 입력해 주세요' : '가계부를 열 때 쓸 6자리 숫자를 정해 주세요';
+  $('#pinReset').hidden = !hasPin; $('#pinErr').innerHTML = '&nbsp;';
+  $('#lgLock').hidden = false; $('#lgBody').hidden = true; pinDraw();
+}
+function pinDraw(){ document.querySelectorAll('#pinDots i').forEach((d, i) => d.classList.toggle('on', i < pinBuf.length)); }
+function pinFail(msg){ $('#pinErr').textContent = msg; const d = $('#pinDots'); d.classList.remove('shake'); void d.offsetWidth; d.classList.add('shake'); if (navigator.vibrate) navigator.vibrate([30, 40, 30]); pinBuf = ''; pinDraw(); }
+async function pinDone(){
+  const pin = pinBuf;
+  if (pinMode === 'create'){ pinFirst = pin; pinBuf = ''; pinMode = 'confirm'; $('#pinSub').textContent = '확인을 위해 한 번 더 입력해 주세요'; $('#pinErr').innerHTML = '&nbsp;'; return pinDraw(); }
+  pinBusy = true; $('#pinErr').textContent = pinMode === 'confirm' ? '잠금을 만드는 중…' : '여는 중…';
+  document.querySelectorAll('#pinPad button').forEach(b => b.disabled = true);
   try{
-    const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-    const key0 = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
-    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(ledgerRaw.salt), iterations: ledgerRaw.iterations || 200000, hash: 'SHA-256' }, key0, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(ledgerRaw.iv) }, key, b64(ledgerRaw.data));
-    ledger = JSON.parse(new TextDecoder().decode(plain));
-    if (keep) store.set('ledgerPw', pw);
-    lgLoaded = true; $('#lgLock').hidden = true; $('#lgBody').hidden = false; renderLedger(); return true;
-  }catch(e){ return false; }
+    if (pinMode === 'confirm'){
+      if (pin !== pinFirst){ pinMode = 'create'; $('#pinSub').textContent = '가계부를 열 때 쓸 6자리 숫자를 정해 주세요'; return pinFail('두 번 입력한 PIN이 달라요. 처음부터 다시 정해 주세요'); }
+      const salt = crypto.getRandomValues(new Uint8Array(16)), key = await deriveKey(pin, salt, PIN_ITER);
+      // 잠금 없이 저장돼 있던 직접 입력 내역이 있으면 옮겨 담고 지워요
+      vault = pendingVault || { manual: store.get('ledgerManual', []) || [], override: store.get('ledgerOverride', {}) || {} }; pendingVault = null;
+      try{ localStorage.removeItem(KEY + 'ledgerManual'); localStorage.removeItem(KEY + 'ledgerOverride'); }catch(e){}
+      store.set('lgPin', { salt: b64e(salt), iter: PIN_ITER, check: await seal(key, 'ok') });
+      lgKey = key; lgPin = pin; saveVault();
+    } else {
+      const meta = store.get('lgPin'); const key = await deriveKey(pin, b64d(meta.salt), meta.iter);
+      try{ if (await unseal(key, meta.check) !== 'ok') throw 0; }catch(e){ return pinFail('PIN이 맞지 않아요'); }
+      lgKey = key; lgPin = pin;
+      const box = store.get('lgVault', null); vault = box ? await unseal(key, box) : { manual: [], override: {} };
+    }
+    pinBuf = ''; await openLedger();
+  }catch(e){ pinFail('가계부를 열지 못했어요. 다시 시도해 주세요'); }
+  finally{ pinBusy = false; document.querySelectorAll('#pinPad button').forEach(b => b.disabled = false); }
 }
-
+function lockLedger(){
+  lgKey = null; lgPin = null; vault = { manual: [], override: {} }; lgLoaded = false;
+  if (ledgerRaw && ledgerRaw.encrypted) ledger = { transactions: [], rules: {} };
+  ['#lgStats', '#lgList', '#lgTree', '#lgLegend', '#lgAssets', '#lgSrc', '#lgBars', '#lgPills'].forEach(sel => { const el = $(sel); if (el) el.innerHTML = ''; });
+  if (sheetCtx && sheetCtx.kind === 'ledger') closeSheet();
+  showLock();
+}
 function lgMonths(rows){ return [...new Set(rows.map(r => r.date.slice(0, 7)))].sort(); }
 function renderLedger(){
   if (!lgLoaded) return;
@@ -992,7 +1058,7 @@ function renderLedger(){
   let lastDay = '';
   $('#lgList').innerHTML = list.map(r => {
     const d = parse(r.date), head = r.date !== lastDay ? `<div class="lg-day">${d.getMonth() + 1}월 ${d.getDate()}일 (${DOW[d.getDay()]})</div>` : ''; lastDay = r.date;
-    const c = LG_CATS[r.category] || (r.kind === 'income' ? ['💰', '#E0F1E6', '#2E7D4F'] : r.kind === 'asset' ? ['🏦', '#DDF0EF', '#1F6F74'] : LG_CATS['기타']);
+    const c = r.kind === 'income' ? ['💰', '#E0F1E6', '#2E7D4F'] : r.kind === 'asset' ? ['🏦', '#DDF0EF', '#1F6F74'] : r.kind === 'excluded' ? ['💳', '#EEECE6', '#8C8676'] : (LG_CATS[r.category] || LG_CATS['기타']);
     const tag = r.refund ? '<small class="c-refund">취소</small>' : r.kind !== 'spend' ? `<small class="c-${r.kind}">${KIND_LABEL[r.kind]}</small>` : '';
     const sub = [r.origin, r.kind === 'spend' || r.kind === 'dup' ? r.category : '', r.paidWith ? `${r.paidWith}로 결제` : '', r.reason, r.trip ? `🧳 ${r.trip}` : '', r.fx ? `${r.fx}` : ''].filter(Boolean).join(' · ');
     return head + `<button class="card lg-tx k-${r.kind}" data-ltx="${esc(r.id)}"><span class="ic" style="background:${c[1]}">${c[0]}</span>
@@ -1059,10 +1125,10 @@ function saveLedgerSheet(){
       method: on('#mOpts').lm || '현금', kind: on('#kOpts').lkind || 'spend', category: on('#cOpts').lcat || '기타', trip: v('trip') };
     const list = lgManual(), i = list.findIndex(m => m.id === item.id);
     if (i >= 0) list[i] = item; else list.push(item);
-    store.set('ledgerManual', list);
+    setManual(list);
     lgMonth = item.date.slice(0, 7);
   } else {
-    const ov = lgOverride(); ov[lgCtx.id] = { kind: on('#kOpts').lkind, category: on('#cOpts').lcat }; store.set('ledgerOverride', ov);
+    const ov = lgOverride(); ov[lgCtx.id] = { kind: on('#kOpts').lkind, category: on('#cOpts').lcat }; setOverride(ov);
   }
   closeSheet(); renderLedger();
 }
@@ -1073,7 +1139,7 @@ function setMode(m){
   document.querySelectorAll('.mode button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
   $('#office').hidden = led; $('#ledgerView').hidden = !led;
   store.set('mode', m);
-  if (led && !ledgerRaw) loadLedger(); else if (led) renderLedger();
+  if (led){ if (lgKey) renderLedger(); else showLock(); } else if (lgKey) lockLedger();
   if (location.hash !== (led ? '#ledger' : '')) history.replaceState(null, '', led ? '#ledger' : location.pathname);
 }
 document.addEventListener('click', e => {
@@ -1096,17 +1162,40 @@ $('#sheetBody').addEventListener('click', e => {
   const k = e.target.closest('[data-lkind]'); if (k) return one('#kOpts', k);
   const m = e.target.closest('[data-lm]'); if (m) return one('#mOpts', m);
   const cu = e.target.closest('[data-cur]'); if (cu){ one('#curOpts', cu); $('#fxRow').hidden = cu.dataset.cur === 'KRW'; $('#fxUnit').textContent = cu.dataset.cur === 'USD' ? '달러' : '엔'; return updFx(); }
-  if (e.target.closest('#lgOvReset')){ const ov = lgOverride(); delete ov[lgCtx.id]; store.set('ledgerOverride', ov); closeSheet(); renderLedger(); }
+  if (e.target.closest('#lgOvReset')){ const ov = lgOverride(); delete ov[lgCtx.id]; setOverride(ov); closeSheet(); renderLedger(); }
 });
 $('#sheetBody').addEventListener('input', () => { if (sheetCtx && sheetCtx.kind === 'ledger') updFx(); });
-$('#lgUnlock').onclick = async () => { const ok = await unlockLedger($('#lgPw').value, $('#lgPwKeep').checked); $('#lgPwErr').hidden = ok; };
-$('#lgPw').addEventListener('keydown', e => { if (e.key === 'Enter') $('#lgUnlock').click(); });
+$('#pinPad').addEventListener('click', e => {
+  const k = e.target.closest('[data-pk]'); if (!k || pinBusy) return;
+  if (k.dataset.pk === 'del'){ pinBuf = pinBuf.slice(0, -1); return pinDraw(); }
+  if (pinBuf.length >= 6) return;
+  pinBuf += k.dataset.pk; pinDraw(); if (pinBuf.length === 6) setTimeout(pinDone, 120);
+});
+document.addEventListener('keydown', e => {
+  if ($('#lgLock').hidden || $('#ledgerView').hidden || pinBusy) return;
+  if (/^[0-9]$/.test(e.key) && pinBuf.length < 6){ pinBuf += e.key; pinDraw(); if (pinBuf.length === 6) setTimeout(pinDone, 120); }
+  else if (e.key === 'Backspace'){ pinBuf = pinBuf.slice(0, -1); pinDraw(); }
+});
+$('#lgLockBtn').onclick = () => { lockLedger(); window.scrollTo({ top: 0 }); };
+$('#pinReset').onclick = () => {
+  if (!confirm('PIN을 새로 만들까요?\n이 기기에 직접 입력한 가계부 내역은 풀 수 없어서 함께 지워져요.')) return;
+  try{ localStorage.removeItem(KEY + 'lgPin'); localStorage.removeItem(KEY + 'lgVault'); }catch(e){}
+  showLock();
+};
+$('#lgChangePin').onclick = () => {
+  if (!lgKey) return;
+  if (!confirm('PIN을 바꿀까요? 잠금 화면에서 새 PIN을 두 번 입력하면 돼요.\n(새 PIN을 만들기 전에 앱을 닫으면 직접 입력 내역이 사라질 수 있어요)')) return;
+  const keep = vault; try{ localStorage.removeItem(KEY + 'lgPin'); localStorage.removeItem(KEY + 'lgVault'); }catch(e){}
+  lockLedger(); pendingVault = keep;   // 새 PIN을 만드는 즉시 다시 암호화돼요 (그동안은 메모리에만)
+};
+// 앱을 내려두면 바로 잠가요
+document.addEventListener('visibilitychange', () => { if (document.hidden && lgKey) lockLedger(); });
 $('#lgBackup').onclick = async () => {
   const txt = JSON.stringify(lgManual(), null, 1);
   try{ await navigator.clipboard.writeText(txt); alert('직접 입력한 내역을 복사했어요. 채팅에 붙여 주면 가계부 파일에도 넣어 둘게요.'); }
   catch(e){ prompt('아래 내용을 복사해 주세요', txt); }
 };
-$('#lgResetManual').onclick = () => { if (confirm('이 기기에 직접 입력한 가계부 내역을 모두 지울까요?')){ store.set('ledgerManual', []); renderLedger(); } };
+$('#lgResetManual').onclick = () => { if (confirm('이 기기에 직접 입력한 가계부 내역을 모두 지울까요?')){ setManual([]); renderLedger(); } };
 
 showTab(store.get('tab','today'));
 setMode(location.hash === '#ledger' ? 'ledger' : 'office');
