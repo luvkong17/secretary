@@ -4,6 +4,15 @@
   "updatedAt": "2026-12-12",
   "message": "오늘도 하나씩 차근차근 같이 챙겨요 🫧",
 
+  "roomChips": [
+    { "emoji": "🗓️", "label": "오늘의 루틴", "go": "routine" },
+    { "emoji": "☀️", "label": "아침 브리핑", "go": "today" },
+    { "emoji": "🌏", "label": "1월 여행", "go": "schedule", "day": "2027-01-19" },
+    { "emoji": "🧘", "label": "필라테스", "go": "tasks", "q": "필라테스" },
+    { "emoji": "💄", "label": "샤넬 재입고", "go": "tasks", "q": "샤넬" },
+    { "emoji": "🧾", "label": "환불", "go": "tasks", "q": "환불" }
+  ],
+
   "routines": [
     { "id": "briefing", "emoji": "☀️", "title": "아침 브리핑 확인", "note": "날씨와 대기질만, 짧게", "time": "08:00" }
   ],
