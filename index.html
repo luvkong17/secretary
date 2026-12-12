@@ -180,7 +180,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
     <div class="room-h"><b>오늘의 방</b><span>물건을 누르면 그 일로 데려다줘요</span></div>
     <div class="bubble"><em id="greet">안녕하세요</em><span id="message">오늘도 같이 챙겨요!</span></div>
     <div class="room" id="room">
-      <img class="rbg" src="room/room.webp" alt="원목 가구와 화분이 있는 비서실에서 오리가 의자에 앉아 노트북을 치는 모습">
+      <img class="rbg" id="roomBg" src="room/room.webp" alt="원목 가구와 화분이 있는 비서실에서 오리가 의자에 앉아 노트북을 치는 모습">
       <button class="hs" style="left:20.69%;top:14.67%;width:19.52%;height:32.19%" data-go="today" aria-label="창문 · 오늘"></button>
       <button class="hs" style="left:11.55%;top:33.58%;width:6.79%;height:12.71%" data-go="schedule" aria-label="달력 · 일정"></button>
       <button class="hs" style="left:52.46%;top:11.00%;width:7.81%;height:13.85%" data-go="routine" aria-label="액자 · 루틴"></button>
@@ -191,7 +191,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
       <button class="hs" style="left:45.67%;top:70.09%;width:14.29%;height:20.54%" data-go="schedule" data-upcoming="1" aria-label="협탁 · 일정"></button>
       <button class="hs" style="left:34.74%;top:48.49%;width:30.44%;height:28.12%" data-go="tasks" aria-label="책상 · 할 일"></button>
       <button class="duck" data-go="tasks" aria-label="오리 비서 · 할 일" style="left:46.84%;top:34.64%;width:20.30%;height:22.41%"></button>
-      <img class="head" src="room/duck-head.webp" alt="" style="left:46.06%;top:32.60%;width:21.86%;height:17.93%">
+      <img class="head" id="roomHead" src="room/duck-head.webp" alt="" style="left:46.06%;top:32.60%;width:21.86%;height:17.93%">
       <span class="note n1">♪</span><span class="note n2">♫</span><span class="note n3">♬</span><span class="note n4">♪</span>
     </div>
     
@@ -419,6 +419,15 @@ function renderAll(){ tick(); renderRoom(); renderHeader(); renderToday(); rende
 
 /* ---------- 방 ---------- */
 function renderRoom(){
+  const h = today.getHours();
+  const mode = (h < 6 || h >= 19) ? 'night' : (h >= 17) ? 'dusk' : 'day';
+  const room = $('#room');
+  if (room.dataset.mode !== mode){
+    room.dataset.mode = mode;
+    const sfx = mode === 'day' ? '' : '-' + mode;
+    $('#roomBg').src = `room/room${sfx}.webp`;
+    $('#roomHead').src = `room/duck-head${sfx}.webp`;
+  }
   const chips = data.roomChips || [];
   $('#chips').innerHTML = chips.map(c => `<button class="chip-b" data-go="${esc(c.go||'today')}"${c.day?` data-day-go="${esc(c.day)}"`:''}${c.q?` data-q="${esc(c.q)}"`:''}>${esc(c.emoji||'')} ${esc(c.label)}</button>`).join('');
 }
