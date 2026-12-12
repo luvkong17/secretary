@@ -183,6 +183,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .cat-h span{font-size:12px;font-weight:700;color:var(--sub);background:#EFEADC;border-radius:99px;padding:2px 8px}
 .cat-tag{display:inline-block;font-size:11px;font-weight:700;color:var(--sub);background:#F3EEE1;border-radius:6px;padding:1px 6px;margin-right:4px;vertical-align:1px}
 @media (max-width:360px){.wrap{padding-left:14px;padding-right:14px}.tabs{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}.task .more{margin-left:0}.t-tr{grid-template-columns:1fr auto}.t-tr span{grid-column:1/-1;text-align:left}}
+.rt.off{opacity:.55;cursor:default;background:#F7F3EA}
+.rt.off .ic{filter:grayscale(.4)}
 /* edit */
 .edit{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:#F3EEE1;margin-left:2px}
 .edit:active{transform:scale(.9)}
@@ -207,6 +209,76 @@ textarea.fi{min-height:80px;resize:vertical;line-height:1.5}
 .sheet-act{display:flex;gap:8px;margin-top:20px}
 .sheet-act button{flex:1;padding:14px;border-radius:16px;font-weight:800;font-size:15px}
 .b-save{background:var(--green);color:#fff}.b-cancel{background:#EFEADC;color:var(--sub)}.b-del{background:var(--rose-soft);color:var(--rose);flex:.7!important}
+/* ---------- 가계부 ---------- */
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#EFEADC;border-radius:18px;padding:4px;margin:0 0 14px}
+.mode button{padding:10px 0;border-radius:14px;font-size:14.5px;font-weight:800;color:var(--sub)}
+.mode button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(120,100,60,.12)}
+.lg-hero{background:linear-gradient(135deg,#FFF3D1 0%,#FFFAEC 55%,#F6F1FF 100%);border-radius:26px;padding:20px 18px 18px;margin-bottom:12px;border:1.5px solid #F4E6C2}
+.lg-eye{font-size:11px;font-weight:800;letter-spacing:.28em;color:#B39C6E;display:flex;align-items:center;gap:8px}
+.lg-eye:before{content:"";width:22px;height:2px;background:#D9C59A;border-radius:2px}
+.lg-hero h2{margin:8px 0 4px;font-size:clamp(26px,8vw,32px);font-weight:800;letter-spacing:-.03em}
+.lg-hero h2 mark{background:#FFE08A;border-radius:8px;padding:0 6px;color:inherit}
+.lg-mrow{display:flex;align-items:center;gap:8px;margin:10px 0 6px}
+.lg-mrow button{width:34px;height:34px;border-radius:50%;background:#fff;font-weight:800;color:var(--sub);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.lg-mrow b{font-size:17px;font-weight:800;min-width:96px;text-align:center}
+.lg-range{margin:0;font-size:13px;color:var(--sub)}
+.lg-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.lg-pill{background:#fff;border-radius:99px;padding:7px 12px;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.lg-pill i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.lg-note{background:#FFF7E3;border:1.5px dashed #EBD49C;color:#8A6A1E;border-radius:16px;padding:12px 14px;font-size:13px;line-height:1.55;margin-bottom:12px}
+.lg-note button{font-weight:800;color:#8A6A1E;text-decoration:underline;margin-left:4px}
+.lg-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
+.lg-h h3{margin:0;font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px}
+.lg-h h3 i{font-style:normal;width:30px;height:30px;border-radius:10px;background:#F6EEDC;display:grid;place-items:center;font-size:15px}
+.lg-h span{font-size:12px;color:var(--sub);text-align:right}
+.lg-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lg-stat{background:#fff;border:1.5px solid #F1EBDD;border-radius:16px;padding:12px}
+.lg-stat small{display:block;font-size:12px;color:var(--sub);font-weight:700}
+.lg-stat b{display:block;font-size:clamp(17px,5.4vw,21px);font-weight:800;margin:4px 0 2px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.lg-stat b u{text-decoration:none;font-size:12px;color:var(--sub);margin-left:2px;font-weight:700}
+.lg-stat em{font-style:normal;font-size:11.5px;color:var(--sub)}
+.lg-stat.main{background:linear-gradient(180deg,#FFF6DB,#FFFBEF);border-color:#F1D995}.lg-stat.main b{color:#8A5A00}
+.lg-stat.asset b{color:#1F6F74}.lg-stat.inc b{color:#2E7D4F}
+.lg-src{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 12px;padding:2px 18px 6px;scrollbar-width:none}
+.lg-src::-webkit-scrollbar{display:none}
+.lg-src button{flex:none;text-align:left;background:#fff;border:1.5px solid #F1EBDD;border-radius:16px;padding:10px 14px;min-width:104px}
+.lg-src button b{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800}
+.lg-src button b i{width:8px;height:8px;border-radius:50%}
+.lg-src button span{display:block;font-size:12.5px;color:var(--sub);margin-top:3px;font-variant-numeric:tabular-nums}
+.lg-src button.on{background:#2B2620;border-color:#2B2620}.lg-src button.on b,.lg-src button.on span{color:#fff}
+.lg-bars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:150px}
+.lg-bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.lg-bar i{width:100%;border-radius:7px 7px 4px 4px;background:linear-gradient(180deg,#FFD873,#F2B42B);min-height:3px}
+.lg-bar.empty i{background:#F1ECDF}
+.lg-bar.sel i{background:linear-gradient(180deg,#F5B940,#D98F0B);box-shadow:0 0 0 2px #FFE7A6}
+.lg-bar small{font-size:10.5px;color:var(--sub);font-weight:700}
+.lg-bar em{font-style:normal;font-size:9.5px;color:#9A8B6A;white-space:nowrap}
+.lg-tree{position:relative;width:100%;aspect-ratio:1.25;border-radius:14px;overflow:hidden;background:#F6F2E9}
+.lg-tree div{position:absolute;box-sizing:border-box;border:2px solid #FFFDF8;border-radius:10px;padding:7px 8px;overflow:hidden;line-height:1.3}
+.lg-tree b{display:block;font-size:13px;font-weight:800}.lg-tree span{display:block;font-size:11.5px;font-weight:700;opacity:.85}
+.lg-legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin-top:12px;font-size:12.5px}
+.lg-legend div{display:flex;align-items:center;gap:6px;min-width:0}.lg-legend i{width:10px;height:10px;border-radius:3px;flex:none}
+.lg-legend span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lg-legend b{font-weight:800;font-variant-numeric:tabular-nums}
+.lg-asset{display:flex;justify-content:space-between;padding:10px 0;border-top:1px dashed var(--line);font-size:14px}
+.lg-asset:first-of-type{border-top:0}.lg-asset b{font-weight:800;color:#1F6F74;font-variant-numeric:tabular-nums}
+.lg-flt{display:flex;gap:6px;overflow-x:auto;margin:0 -18px 10px;padding:0 18px 4px;scrollbar-width:none}.lg-flt::-webkit-scrollbar{display:none}
+.lg-day{font-size:12.5px;font-weight:800;color:var(--sub);margin:14px 4px 6px}
+.lg-tx{display:flex;align-items:center;gap:10px;padding:11px 12px;margin-bottom:6px;width:100%;text-align:left}
+.lg-tx .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px;flex:none}
+.lg-tx .tx b{display:block;font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg-tx .tx small{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+.lg-tx .amt{margin-left:auto;text-align:right;flex:none;font-weight:800;font-size:14.5px;font-variant-numeric:tabular-nums}
+.lg-tx .amt small{display:block;font-size:10.5px;font-weight:800;margin-top:2px}
+.lg-tx.k-asset .amt{color:#1F6F74}.lg-tx.k-income .amt{color:#2E7D4F}
+.lg-tx.k-excluded,.lg-tx.k-dup{opacity:.6}.lg-tx.k-excluded .amt span,.lg-tx.k-dup .amt span{text-decoration:line-through}
+.lg-tx .amt small.c-asset{color:#1F6F74}.lg-tx .amt small.c-excluded{color:#8C8676}.lg-tx .amt small.c-dup{color:#8C8676}.lg-tx .amt small.c-refund{color:#B4614E}
+.lg-rules{font-size:13px;line-height:1.65;color:#5A554A}.lg-rules li{margin:5px 0}.lg-rules b{color:var(--ink)}
+.lg-lock{text-align:center;padding:26px 18px}
+.lg-lock .fi{max-width:260px;margin:12px auto 8px;text-align:center}
+.lg-bottom{display:flex;justify-content:center;gap:14px;margin-top:8px}
+.lg-bottom button{font-size:12px;color:var(--sub);text-decoration:underline}
+.fx{font-size:12.5px;color:var(--sub);margin-top:6px}
+@media (max-width:360px){.lg-src,.lg-flt{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}.lg-bars{gap:2px}.lg-bar em{display:none}}
 </style>
 </head>
 <body>
@@ -220,6 +292,9 @@ textarea.fi{min-height:80px;resize:vertical;line-height:1.5}
     <div class="clock"><small id="date"></small><b id="time"></b></div>
   </header>
 
+  <nav class="mode"><button data-mode="office" class="on">🏢 비서실</button><button data-mode="ledger">💰 가계부</button></nav>
+
+  <div id="office">
   <section class="roomcard">
     <div class="room-h"><b>오늘의 방</b><span>물건을 누르면 그 일로 데려다줘요</span></div>
     <div class="bubble"><em id="greet">안녕하세요</em><span id="message">오늘도 같이 챙겨요!</span></div>
@@ -297,6 +372,61 @@ textarea.fi{min-height:80px;resize:vertical;line-height:1.5}
       <button class="reset-b" id="resetEdits">직접 고친 내용 모두 처음으로 되돌리기</button>
     </section>
   </main>
+  </div>
+  <div id="ledgerView" hidden>
+    <div id="lgLock" class="card lg-lock" hidden>
+      <div style="font-size:34px">🔒</div><b style="font-size:16px">가계부 잠금</b>
+      <p style="font-size:13px;color:var(--sub);margin:6px 0 0">가계부 비밀번호를 입력해 주세요</p>
+      <input class="fi" id="lgPw" type="password" autocomplete="current-password" placeholder="비밀번호">
+      <label style="font-size:12.5px;color:var(--sub)"><input type="checkbox" id="lgPwKeep"> 이 기기에서 기억하기</label><br>
+      <button class="b-save" id="lgUnlock" style="margin-top:12px;padding:12px 26px;border-radius:14px;font-weight:800">열기</button>
+      <p id="lgPwErr" style="color:var(--rose);font-size:13px" hidden>비밀번호가 맞지 않아요</p>
+    </div>
+    <div id="lgBody">
+      <section class="lg-hero">
+        <div class="lg-eye"><span id="lgEye">2026 LEDGER</span></div>
+        <h2><span id="lgYear">2026</span> <mark>가계부</mark></h2>
+        <div class="lg-mrow"><button id="lgPrev" aria-label="이전 달">‹</button><b id="lgMonthLabel"></b><button id="lgNext" aria-label="다음 달">›</button></div>
+        <p class="lg-range" id="lgRange"></p>
+        <div class="lg-pills" id="lgPills"></div>
+      </section>
+      <div class="lg-note" id="lgSample" hidden></div>
+      <section class="card">
+        <div class="lg-h"><h3><i>🧾</i>이번 달 종합</h3><span>카드대금·중복·자산이동은<br>소비에서 빼고 계산해요</span></div>
+        <div class="lg-stats" id="lgStats"></div>
+      </section>
+      <div class="sec-t"><h2>결제 수단</h2><span>옆으로 넘겨 봐요</span></div>
+      <div class="lg-src" id="lgSrc"></div>
+      <section class="card">
+        <div class="lg-h"><h3><i>📊</i>월별 실지출</h3><span>막대를 누르면 그 달로</span></div>
+        <div class="lg-bars" id="lgBars"></div>
+      </section>
+      <section class="card">
+        <div class="lg-h"><h3><i>🧺</i>카테고리</h3><span id="lgCatSub"></span></div>
+        <div class="lg-tree" id="lgTree"></div>
+        <div class="lg-legend" id="lgLegend"></div>
+      </section>
+      <section class="card">
+        <div class="lg-h"><h3><i>🏦</i>저축 · 자산이동</h3><span>소비가 아니라 따로 모아요</span></div>
+        <div id="lgAssets"></div>
+      </section>
+      <div class="sec-t"><h2>내역</h2><span id="lgListSub"></span></div>
+      <div class="lg-flt" id="lgFlt"></div>
+      <button class="add-b" data-ladd="1">＋ 직접 입력 (현금 · 여행 경비)</button>
+      <div id="lgList"></div>
+      <section class="card" style="margin-top:14px">
+        <div class="lg-h"><h3><i>📐</i>계산 규칙</h3></div>
+        <ul class="lg-rules">
+          <li><b>통장 내역</b> · 카드 결제대금 출금은 '제외'로 빼고, 카드사 상세 건만 실지출로 계산해요</li>
+          <li><b>간편결제 대조</b> · 네이버페이·쿠팡 주문과 카드 이용내역이 금액이 같고 날짜가 3일 안이면 같은 결제로 보고 한 번만 더해요</li>
+          <li><b>자산 이동</b> · 청약, 연금저축, ISA, 환전, 계좌 간 송금은 소비가 아니라 '저축·자산이동'으로 따로 모아요</li>
+          <li><b>취소·환불</b> · 카드 취소 건은 실지출에서 빼요</li>
+          <li><b>바로잡기</b> · 내역을 누르면 구분과 카테고리를 직접 바꿀 수 있어요</li>
+        </ul>
+      </section>
+      <div class="lg-bottom"><button id="lgBackup">직접 입력 내역 복사</button><button id="lgResetManual">직접 입력 모두 지우기</button></div>
+    </div>
+  </div>
 
   <div class="sheet-bg" id="sheetBg"><form class="sheet" id="sheet" autocomplete="off"><div class="grab"></div><h3 id="sheetTitle"></h3><div id="sheetBody"></div>
     <div class="sheet-act"><button type="button" class="b-del" id="sheetDel">삭제</button><button type="button" class="b-cancel" id="sheetCancel">취소</button><button type="submit" class="b-save">저장</button></div></form></div>
@@ -337,11 +467,18 @@ function toggleRoutine(id){
   if (navigator.vibrate) navigator.vibrate(12);
   renderRoutines(); renderToday(); renderHeader();
 }
-function routineHTML(r, done){
-  return `<div class="card rt ${done?'done':''}" data-rt="${esc(r.id)}" role="button" tabindex="0">
+const REPEATS = [['매일',[0,1,2,3,4,5,6],'☀️'],['평일',[1,2,3,4,5],'💼'],['주말',[0,6],'🌿']];
+function repeatOf(r){
+  const d = (r.days && r.days.length ? [...r.days] : [0,1,2,3,4,5,6]).sort().join();
+  const hit = REPEATS.find(([,days]) => [...days].sort().join() === d);
+  return hit ? hit[0] : '요일 지정';
+}
+function routineHTML(r, done, off){
+  const rep = repeatOf(r), days = rep === '요일 지정' ? ' · ' + r.days.map(d=>DOW[d]).join('') : '';
+  return `<div class="card rt ${done?'done':''} ${off?'off':''}" ${off?'':`data-rt="${esc(r.id)}" role="button" tabindex="0"`}>
     <span class="ic">${esc(r.emoji||'🌱')}</span>
-    <span class="tx"><b>${esc(r.title)}</b><small>${esc([r.time, r.note].filter(Boolean).join(' · '))}${r.days&&r.days.length<7?' · '+r.days.map(d=>DOW[d]).join(''):''}</small></span>
-    <span class="chk"></span><span class="edit" data-edit="routine" data-id="${esc(r.id)}" role="button" aria-label="루틴 수정">✏️</span></div>`;
+    <span class="tx"><b>${esc(r.title)}</b><small>${esc([r.time, r.note].filter(Boolean).join(' · '))}${esc(days)}${off?' · 오늘은 쉬어요':''}</small></span>
+    ${off?'':'<span class="chk"></span>'}<span class="edit" data-edit="routine" data-id="${esc(r.id)}" role="button" aria-label="루틴 수정">✏️</span></div>`;
 }
 function routineStats(day){
   const list = routinesFor(day), done = doneOn(day).filter(id => list.some(r => r.id === id));
@@ -420,7 +557,13 @@ function renderRoutines(){
   $('#rtCount').textContent = `${s.done} / ${s.total}`;
   $('#rtBar').style.width = pct+'%';
   $('#rtCheer').textContent = !s.total ? '' : s.done===s.total ? '🎉 오늘 루틴 완료! 최고예요' : s.done ? `${s.total-s.done}개만 더 하면 끝!` : '하나씩 천천히 시작해 봐요';
-  $('#routineList').innerHTML = routinesFor(day).map(r => routineHTML(r, s.ids.includes(r.id))).join('');
+  const todays = new Set(routinesFor(day).map(r => r.id));
+  const groups = [...REPEATS.map(([n,,e]) => [n,e]), ['요일 지정','🗓️']];
+  $('#routineList').innerHTML = groups.map(([name, emoji]) => {
+    const items = data.routines.filter(r => repeatOf(r) === name);
+    if (!items.length) return '';
+    return `<div class="cat-h">${emoji} ${name}<span>${items.length}</span></div>` + items.map(r => routineHTML(r, s.ids.includes(r.id), !todays.has(r.id))).join('');
+  }).join('') || '<div class="card empty">＋ 루틴 추가로 첫 루틴을 만들어 보세요</div>';
   const mon = mondayOf(today);
   $('#rtWeek').innerHTML = Array.from({length:7}, (_,i) => {
     const d = addDays(mon,i), k = ymd(d), st = routineStats(k);
@@ -534,7 +677,8 @@ function openSheet(kind, id){
     <label class="fl">이름</label><div class="frow"><input class="fi emoji" name="emoji" maxlength="4" value="${esc(it.emoji||'')}"><input class="fi" name="title" required placeholder="예: 물 1.5L 마시기" value="${esc(it.title)}"></div>
     <label class="fl">언제</label><input class="fi" name="time" placeholder="예: 08:00, 아침, 자기 전" value="${esc(it.time||'')}">
     <label class="fl">메모</label><input class="fi" name="note" placeholder="짧은 메모 (선택)" value="${esc(it.note||'')}">
-    <label class="fl">반복 요일</label><div class="opts" id="dayOpts">${[1,2,3,4,5,6,0].map(d => `<button type="button" class="opt ${days.includes(d)?'on':''}" data-d="${d}">${DOW[d]}</button>`).join('')}</div>`
+    <label class="fl">반복</label><div class="opts" id="repOpts">${REPEATS.map(([n,d]) => `<button type="button" class="opt" data-rep="${d.join(',')}">${n}</button>`).join('')}<button type="button" class="opt" data-rep="custom">요일 직접 선택</button></div>
+    <div class="opts" id="dayOpts" style="margin-top:8px">${[1,2,3,4,5,6,0].map(d => `<button type="button" class="opt ${days.includes(d)?'on':''}" data-d="${d}">${DOW[d]}</button>`).join('')}</div>`
   : `
     <label class="fl">제목</label><div class="frow"><input class="fi emoji" name="emoji" maxlength="4" value="${esc(it.emoji||'')}"><input class="fi" name="title" required placeholder="예: 필라테스 수업 예약" value="${esc(it.title)}"></div>
     <label class="fl">카테고리</label><div class="opts" id="catOpts">${catList().map(c => `<button type="button" class="opt ${ (it.category||'기타')===c.name?'on':''}" data-catpick="${esc(c.name)}">${esc(c.emoji)} ${esc(c.name)}</button>`).join('')}</div>
@@ -545,12 +689,23 @@ function openSheet(kind, id){
     <label class="fl">한 줄 설명</label><input class="fi" name="desc" placeholder="카드에 보일 설명 (선택)" value="${esc(it.desc||'')}">
     <label class="fl">설명 문단</label><textarea class="fi" name="note" placeholder="펼치면 맨 위에 보이는 설명 (선택)">${esc(it.note||'')}</textarea>
     <label class="fl">자세한 메모</label><textarea class="fi" name="detail" placeholder="줄마다 하나씩. '라벨 · 내용'으로 쓰면 라벨이 굵게 보여요">${esc((it.detail||[]).join('\n'))}</textarea>`;
+  if (isR) syncRep();
   $('#sheetBg').classList.add('on');
   setTimeout(() => { if (!cur) $('#sheet [name=title]').focus(); }, 220);
 }
-function closeSheet(){ $('#sheetBg').classList.remove('on'); sheetCtx = null; }
+function syncRep(forceCustom){
+  const on = [...document.querySelectorAll('#dayOpts .opt.on')].map(b => b.dataset.d).sort().join();
+  let matched = null;
+  document.querySelectorAll('#repOpts .opt').forEach(b => { const hit = !forceCustom && b.dataset.rep !== 'custom' && b.dataset.rep.split(',').sort().join() === on; if (hit) matched = b; b.classList.toggle('on', hit); });
+  if (!matched) document.querySelector('#repOpts [data-rep="custom"]').classList.add('on');
+  $('#dayOpts').hidden = !!matched && !forceCustom;
+}
+function closeSheet(){ $('#sheetBg').classList.remove('on'); sheetCtx = null; if (typeof lgCtx !== 'undefined') lgCtx = null; }
 $('#sheetBody').addEventListener('click', e => {
-  const d = e.target.closest('[data-d]'); if (d){ d.classList.toggle('on'); return; }
+  const d = e.target.closest('[data-d]'); if (d){ d.classList.toggle('on'); syncRep(); return; }
+  const rpb = e.target.closest('[data-rep]');
+  if (rpb){ if (rpb.dataset.rep !== 'custom'){ const set = rpb.dataset.rep.split(','); document.querySelectorAll('#dayOpts .opt').forEach(b => b.classList.toggle('on', set.includes(b.dataset.d))); }
+    $('#dayOpts').hidden = false; syncRep(rpb.dataset.rep === 'custom'); return; }
   const st = e.target.closest('[data-st]');
   if (st){ $('#sheet [name=status]').value = st.dataset.st; document.querySelectorAll('#statusOpts .opt').forEach(b => b.classList.toggle('on', b === st)); const map = {'완료':'done','메모':'memo'}; const tone = map[st.dataset.st] || 'watch';
     document.querySelectorAll('#toneOpts .opt').forEach(b => b.classList.toggle('on', b.dataset.tone === tone)); return; }
@@ -559,6 +714,7 @@ $('#sheetBody').addEventListener('click', e => {
 });
 $('#sheet').addEventListener('submit', e => {
   e.preventDefault(); if (!sheetCtx) return;
+  if (sheetCtx.kind === 'ledger') return saveLedgerSheet();
   const f = new FormData($('#sheet')), v = k => (f.get(k) || '').toString().trim();
   if (!v('title')) return $('#sheet [name=title]').focus();
   let item;
@@ -579,6 +735,7 @@ $('#sheetCancel').onclick = closeSheet;
 $('#sheetBg').addEventListener('click', e => { if (e.target.id === 'sheetBg') closeSheet(); });
 $('#sheetDel').onclick = () => {
   if (!sheetCtx) return;
+  if (sheetCtx.kind === 'ledger'){ if (confirm('이 내역을 삭제할까요?')){ store.set('ledgerManual', lgManual().filter(m => m.id !== lgCtx.id)); closeSheet(); renderLedger(); } return; }
   const name = sheetCtx.it.title || '이 항목';
   if (confirm(`'${name}'을(를) 삭제할까요?`)){ deleteItem(sheetCtx.kind, sheetCtx.id); closeSheet(); }
 };
@@ -659,7 +816,300 @@ async function load(){
   renderAll();
 }
 
+/* ================= 가계부 ================= */
+const LG_CATS = {
+  '외식':['🍽️','#F6D7C3','#9A4A2A'], '카페':['☕','#EEDFCB','#7A5532'], '식료품':['🥬','#E6E8CF','#5F6A2E'],
+  '쇼핑':['🛍️','#F3D3E0','#964265'], '패션':['👗','#F5D0C8','#9B3D2E'], '생활':['🧴','#D5ECEA','#2F716B'],
+  '공과금':['🧾','#F1E3CC','#7A5B2C'], '통신':['📱','#DDE3F5','#3D4F8F'], '교통':['🚇','#FBE8B5','#8A6512'],
+  '여행·레저':['✈️','#EDE5D8','#6E5436'], '건강':['🧘','#E3EEDB','#4C7A3A'], '도서·교육':['📚','#D6E6F6','#33628F'],
+  '보험':['🛡️','#DCE1EC','#4A5873'], '구독':['🔁','#E6DDF5','#5E4A93'], '기타':['📌','#ECEAE4','#6E6A60']
+};
+const LG_ASSET_TYPES = [['청약','🏠'],['연금저축','👵'],['ISA','📈'],['환전','💱'],['송금','🔄'],['적금','🐷']];
+const KIND_LABEL = { spend:'실지출', asset:'저축·자산이동', excluded:'제외', dup:'중복 · 1회만', income:'수입' };
+const SRC_COLOR = { '네이버페이':'#1E8E5A', '쿠팡':'#E5483B', '현금·직접':'#8C7A5B' };
+const won = n => Math.round(n).toLocaleString('ko-KR');
+const man = n => (Math.abs(n) >= 10000 ? (n/10000).toFixed(n % 10000 === 0 || Math.abs(n) >= 1e6 ? 0 : 1) + '만' : won(n));
+
+let ledgerRaw = null, ledger = { transactions: [], rules: {} }, lgLoaded = false;
+let lgMonth = null, lgSrcSel = '전체', lgFltSel = '전체', lgHideSample = store.get('lgHideSample', false);
+const lgManual = () => store.get('ledgerManual', []);
+const lgOverride = () => store.get('ledgerOverride', {});
+
+function originOf(t){
+  if (t.source === 'manual') return '현금·직접';
+  if (t.source === 'naverpay') return '네이버페이';
+  if (t.source === 'coupang') return '쿠팡';
+  return t.sourceName || (t.source === 'bank' ? '통장' : '카드');
+}
+function srcColor(name){
+  if (SRC_COLOR[name]) return SRC_COLOR[name];
+  const pal = ['#3B6FD8','#7A4FD8','#E09A1A','#2F8F8A','#C2557A','#5C7A2E'];
+  let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0; return pal[h % pal.length];
+}
+const hasKw = (text, list) => (list || []).some(k => text.toLowerCase().includes(k.toLowerCase()));
+
+/* 규칙대로 분류: spend / asset / excluded / dup / income */
+function classify(list){
+  const R = Object.assign({ dedupeDays: 3, cardPaymentKeywords: [], assetKeywords: [] }, ledger.rules || {});
+  const ov = lgOverride();
+  const rows = list.map(t => {
+    const r = { ...t, amount: Number(t.amount) || 0, origin: originOf(t), category: t.category || '기타' };
+    const text = `${t.merchant || ''} ${t.memo || ''}`;
+    if (t.source === 'manual') r.kind = t.kind || 'spend';
+    else if (t.type === 'in') r.kind = hasKw(text, R.assetKeywords) ? 'excluded' : 'income', r.reason = r.kind === 'excluded' ? '자산 이동 입금' : '';
+    else if (t.source === 'bank' && hasKw(text, R.cardPaymentKeywords)) r.kind = 'excluded', r.reason = '카드 결제대금 출금';
+    else if (hasKw(text, R.assetKeywords)) r.kind = 'asset';
+    else r.kind = 'spend';
+    if (r.amount < 0 && r.kind === 'spend') r.refund = true;
+    const o = ov[t.id]; if (o){ if (o.kind) r.kind = o.kind, r.reason = '직접 바꿈'; if (o.category) r.category = o.category; }
+    return r;
+  });
+  // 간편결제 주문 ↔ 카드/통장 결제 대조
+  const days = (a, b) => Math.abs((parse(a) - parse(b)) / 864e5);
+  const PAT = { naverpay: /네이버|naver|n\s?pay|n페이/i, coupang: /쿠팡|coupang|쿠페이/i };
+  rows.filter(r => (r.source === 'naverpay' || r.source === 'coupang') && r.kind === 'spend').sort((a, b) => a.date.localeCompare(b.date)).forEach(order => {
+    const hit = rows.filter(c => (c.source === 'card' || c.source === 'bank') && c.kind === 'spend' && !c.dupOf && !(ov[c.id] && ov[c.id].kind)
+        && c.amount === order.amount && days(c.date, order.date) <= R.dedupeDays && PAT[order.source].test(`${c.merchant || ''} ${c.memo || ''}`))
+      .sort((a, b) => days(a.date, order.date) - days(b.date, order.date))[0];
+    if (hit){ hit.kind = 'dup'; hit.dupOf = order.id; hit.reason = `${order.origin} 주문과 같은 결제`; order.paidWith = hit.origin; }
+  });
+  return rows;
+}
+function lgRows(){
+  const base = (ledger.transactions || []).filter(t => !(lgHideSample && t.sample));
+  return classify(base.concat(lgManual().map(t => ({ ...t, source: 'manual' }))));
+}
+function lgStats(rows){
+  const s = { spend: 0, spendN: 0, refundN: 0, refund: 0, asset: 0, assetN: 0, excl: 0, exclN: 0, dup: 0, dupN: 0, income: 0, incomeN: 0 };
+  rows.forEach(r => {
+    if (r.kind === 'spend'){ s.spend += r.amount; if (r.refund){ s.refundN++; s.refund += -r.amount; } else s.spendN++; }
+    else if (r.kind === 'asset'){ s.asset += r.amount; s.assetN++; }
+    else if (r.kind === 'excluded'){ s.excl += Math.abs(r.amount); s.exclN++; }
+    else if (r.kind === 'dup'){ s.dup += r.amount; s.dupN++; }
+    else if (r.kind === 'income'){ s.income += r.amount; s.incomeN++; }
+  });
+  return s;
+}
+
+async function loadLedger(){
+  try{
+    const res = await fetch('ledger.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error(res.status);
+    ledgerRaw = await res.json();
+    store.set('ledgerCache', ledgerRaw);
+  }catch(e){ ledgerRaw = store.get('ledgerCache', { transactions: [], rules: {} }); }
+  if (ledgerRaw && ledgerRaw.encrypted){
+    const kept = store.get('ledgerPw', null);
+    if (kept && await unlockLedger(kept, false)) return;
+    $('#lgLock').hidden = false; $('#lgBody').hidden = true; return;
+  }
+  ledger = ledgerRaw || { transactions: [], rules: {} }; lgLoaded = true; $('#lgLock').hidden = true; $('#lgBody').hidden = false; renderLedger();
+}
+// 암호화된 ledger.json: PBKDF2(SHA-256) + AES-GCM
+async function unlockLedger(pw, keep){
+  try{
+    const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+    const key0 = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(ledgerRaw.salt), iterations: ledgerRaw.iterations || 200000, hash: 'SHA-256' }, key0, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(ledgerRaw.iv) }, key, b64(ledgerRaw.data));
+    ledger = JSON.parse(new TextDecoder().decode(plain));
+    if (keep) store.set('ledgerPw', pw);
+    lgLoaded = true; $('#lgLock').hidden = true; $('#lgBody').hidden = false; renderLedger(); return true;
+  }catch(e){ return false; }
+}
+
+function lgMonths(rows){ return [...new Set(rows.map(r => r.date.slice(0, 7)))].sort(); }
+function renderLedger(){
+  if (!lgLoaded) return;
+  const all = lgRows();
+  const months = lgMonths(all);
+  if (!lgMonth) lgMonth = months.includes(ymd(today).slice(0, 7)) ? ymd(today).slice(0, 7) : (months[months.length - 1] || ymd(today).slice(0, 7));
+  const [Y, M] = lgMonth.split('-').map(Number);
+  const inMonth = all.filter(r => r.date.startsWith(lgMonth));
+  const s = lgStats(inMonth);
+  $('#lgYear').textContent = Y; $('#lgEye').textContent = `${Y} LEDGER`;
+  $('#lgMonthLabel').textContent = `${Y}년 ${M}월`;
+  const last = new Date(Y, M, 0).getDate();
+  $('#lgRange').textContent = `${M}월 1일 ~ ${M}월 ${last}일 · 내역 ${inMonth.length}건 · 수입 ${s.incomeN}건`;
+  const top = Object.entries(inMonth.filter(r => r.kind === 'spend' && r.amount > 0).reduce((m, r) => (m[r.category] = (m[r.category] || 0) + r.amount, m), {})).sort((a, b) => b[1] - a[1])[0];
+  $('#lgPills').innerHTML = `<span class="lg-pill"><i style="background:#2FB37B"></i>실지출 ${won(s.spend)}원</span>`
+    + (top ? `<span class="lg-pill"><i style="background:#E8A23A"></i>최다 ${esc(top[0])} ${won(top[1])}원</span>` : '')
+    + `<span class="lg-pill"><i style="background:#2F8F8A"></i>자산이동 ${won(s.asset)}원</span>`;
+  const samples = (ledger.transactions || []).some(t => t.sample);
+  $('#lgSample').hidden = !samples;
+  $('#lgSample').innerHTML = lgHideSample ? `예시 내역을 숨겨 두었어요.<button id="lgSampleTg">예시 다시 보기</button>`
+    : `지금 보이는 통장·카드 내역은 <b>예시</b>예요. 통장·카드·네이버페이·쿠팡 내역을 보내주면 실제 내역으로 바꿔 둘게요.<button id="lgSampleTg">예시 숨기기</button>`;
+
+  $('#lgStats').innerHTML = `
+    <div class="lg-stat main"><small>실지출</small><b>${won(s.spend)}<u>원</u></b><em>${s.spendN}건${s.refundN ? ` · 취소 ${s.refundN}건 반영` : ''}</em></div>
+    <div class="lg-stat asset"><small>저축 · 자산이동</small><b>${won(s.asset)}<u>원</u></b><em>${s.assetN}건 · 소비 아님</em></div>
+    <div class="lg-stat"><small>제외 (카드대금 등)</small><b>${won(s.excl)}<u>원</u></b><em>${s.exclN}건 · 상세는 카드 내역으로</em></div>
+    <div class="lg-stat"><small>간편결제 중복 정리</small><b>${s.dupN}<u>건</u></b><em>${won(s.dup)}원 · 한 번만 합산</em></div>
+    <div class="lg-stat inc" style="grid-column:1/-1"><small>수입</small><b>${won(s.income)}<u>원</u></b><em>남은 돈 ${s.income - s.spend - s.asset >= 0 ? '+' : ''}${won(s.income - s.spend - s.asset)}원 · 수입 − 실지출 − 자산이동</em></div>`;
+
+  // 결제 수단 탭
+  const spendRows = inMonth.filter(r => r.kind === 'spend');
+  const bySrc = {}; spendRows.forEach(r => bySrc[r.origin] = (bySrc[r.origin] || 0) + r.amount);
+  const srcs = Object.keys(bySrc).sort((a, b) => bySrc[b] - bySrc[a]);
+  if (lgSrcSel !== '전체' && !srcs.includes(lgSrcSel)) lgSrcSel = '전체';
+  $('#lgSrc').innerHTML = `<button class="${lgSrcSel === '전체' ? 'on' : ''}" data-lsrc="전체"><b>전체</b><span>${won(s.spend)}원</span></button>`
+    + srcs.map(n => `<button class="${lgSrcSel === n ? 'on' : ''}" data-lsrc="${esc(n)}"><b><i style="background:${srcColor(n)}"></i>${esc(n)}</b><span>${won(bySrc[n])}원</span></button>`).join('');
+  const pick = r => lgSrcSel === '전체' || r.origin === lgSrcSel;
+
+  // 월별 막대 (해당 연도)
+  const monthTotals = Array.from({ length: 12 }, (_, i) => {
+    const key = `${Y}-${pad(i + 1)}`; const rs = all.filter(r => r.date.startsWith(key) && r.kind === 'spend' && pick(r));
+    return { key, has: all.some(r => r.date.startsWith(key)), v: rs.reduce((n, r) => n + r.amount, 0) };
+  });
+  const mx = Math.max(1, ...monthTotals.map(m => m.v));
+  $('#lgBars').innerHTML = monthTotals.map((m, i) => `<button class="lg-bar ${m.has ? '' : 'empty'} ${m.key === lgMonth ? 'sel' : ''}" data-lmonth="${m.key}" aria-label="${i + 1}월">
+      <em>${m.has && m.v ? man(m.v) : ''}</em><i style="height:${m.has ? Math.max(4, m.v / mx * 100) : 4}%"></i><small>${i + 1}</small></button>`).join('');
+
+  // 카테고리 트리맵
+  const cats = Object.entries(spendRows.filter(r => pick(r) && r.amount > 0).reduce((m, r) => (m[r.category] = (m[r.category] || 0) + r.amount, m), {})).sort((a, b) => b[1] - a[1]);
+  const catSum = cats.reduce((n, c) => n + c[1], 0);
+  $('#lgCatSub').textContent = catSum ? `${M}월 · ${won(catSum)}원` : '';
+  const boxes = []; treemap(cats.map(([k, v]) => ({ k, v })), 0, 0, 100, 100, boxes);
+  $('#lgTree').innerHTML = cats.length ? boxes.map(b => { const c = LG_CATS[b.k] || LG_CATS['기타'], pct = b.v / catSum * 100, small = b.w * b.h < 260;
+      return `<div style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%;background:${c[1]};color:${c[2]}"><b>${small ? '' : c[0] + ' '}${esc(b.k)}</b><span>${pct.toFixed(1)}%</span>${b.w * b.h > 900 ? `<span>${won(b.v)}원</span>` : ''}</div>`; }).join('')
+    : '<div style="inset:0;display:grid;place-items:center;color:var(--sub);font-size:13px;border:0">이번 달 실지출이 없어요</div>';
+  $('#lgLegend').innerHTML = cats.map(([k, v]) => { const c = LG_CATS[k] || LG_CATS['기타']; return `<div><i style="background:${c[1]};box-shadow:inset 0 0 0 1px ${c[2]}33"></i><span>${c[0]} ${esc(k)}</span><b>${won(v)}</b></div>`; }).join('');
+
+  // 저축·자산이동
+  const assets = inMonth.filter(r => r.kind === 'asset');
+  const typeOf = r => (LG_ASSET_TYPES.find(([k]) => `${r.merchant} ${r.memo || ''}`.includes(k)) || ['기타 자산이동', '💼']);
+  const byType = {}; assets.forEach(r => { const [k, e] = typeOf(r); byType[k] = byType[k] || { e, v: 0, n: 0 }; byType[k].v += r.amount; byType[k].n++; });
+  $('#lgAssets').innerHTML = Object.keys(byType).length ? Object.entries(byType).sort((a, b) => b[1].v - a[1].v).map(([k, o]) => `<div class="lg-asset"><span>${o.e} ${esc(k)} <small style="color:var(--sub)">${o.n}건</small></span><b>${won(o.v)}원</b></div>`).join('')
+    + `<div class="lg-asset" style="font-weight:800"><span>합계</span><b>${won(s.asset)}원</b></div>` : '<div class="empty">이번 달 자산이동이 없어요</div>';
+
+  // 내역 목록
+  const counts = { '전체': inMonth.filter(pick).length };
+  ['spend', 'asset', 'excluded', 'dup', 'income'].forEach(k => counts[k] = inMonth.filter(r => pick(r) && r.kind === k).length);
+  const FL = [['전체', '전체'], ['spend', '실지출'], ['asset', '자산이동'], ['excluded', '제외'], ['dup', '중복'], ['income', '수입']];
+  $('#lgFlt').innerHTML = FL.filter(([k]) => k === '전체' || counts[k]).map(([k, l]) => `<button class="cat-c ${lgFltSel === k ? 'on' : ''}" data-lflt="${k}">${l}<b>${counts[k]}</b></button>`).join('');
+  const list = inMonth.filter(r => pick(r) && (lgFltSel === '전체' || r.kind === lgFltSel)).sort((a, b) => b.date.localeCompare(a.date) || (b.id > a.id ? 1 : -1));
+  $('#lgListSub').textContent = `${list.length}건`;
+  let lastDay = '';
+  $('#lgList').innerHTML = list.map(r => {
+    const d = parse(r.date), head = r.date !== lastDay ? `<div class="lg-day">${d.getMonth() + 1}월 ${d.getDate()}일 (${DOW[d.getDay()]})</div>` : ''; lastDay = r.date;
+    const c = LG_CATS[r.category] || (r.kind === 'income' ? ['💰', '#E0F1E6', '#2E7D4F'] : r.kind === 'asset' ? ['🏦', '#DDF0EF', '#1F6F74'] : LG_CATS['기타']);
+    const tag = r.refund ? '<small class="c-refund">취소</small>' : r.kind !== 'spend' ? `<small class="c-${r.kind}">${KIND_LABEL[r.kind]}</small>` : '';
+    const sub = [r.origin, r.kind === 'spend' || r.kind === 'dup' ? r.category : '', r.paidWith ? `${r.paidWith}로 결제` : '', r.reason, r.trip ? `🧳 ${r.trip}` : '', r.fx ? `${r.fx}` : ''].filter(Boolean).join(' · ');
+    return head + `<button class="card lg-tx k-${r.kind}" data-ltx="${esc(r.id)}"><span class="ic" style="background:${c[1]}">${c[0]}</span>
+      <span class="tx"><b>${esc(r.merchant || '(내용 없음)')}</b><small>${esc(sub)}</small></span>
+      <span class="amt"><span>${r.kind === 'income' ? '+' : r.refund ? '' : '−'}${won(Math.abs(r.amount))}</span>${tag}</span></button>`;
+  }).join('') || '<div class="card empty">이 달 내역이 없어요</div>';
+}
+// 간단한 트리맵 (반으로 나누며 배치)
+function treemap(items, x, y, w, h, out){
+  if (!items.length) return;
+  if (items.length === 1){ out.push({ ...items[0], x, y, w, h }); return; }
+  const total = items.reduce((n, i) => n + i.v, 0); let acc = 0, cut = 0;
+  for (; cut < items.length - 1; cut++){ acc += items[cut].v; if (acc >= total / 2) break; }
+  const a = items.slice(0, cut + 1), b = items.slice(cut + 1), ra = a.reduce((n, i) => n + i.v, 0) / total;
+  if (w * 1.25 >= h){ treemap(a, x, y, w * ra, h, out); treemap(b, x + w * ra, y, w * (1 - ra), h, out); }
+  else { treemap(a, x, y, w, h * ra, out); treemap(b, x, y + h * ra, w, h * (1 - ra), out); }
+}
+
+/* ---------- 직접 입력 / 바로잡기 시트 ---------- */
+let lgCtx = null;
+function openLedgerSheet(id){
+  const row = id ? lgRows().find(r => r.id === id) : null;
+  const manual = !row || row.source === 'manual';
+  const it = row ? { ...(manual ? lgManual().find(m => m.id === id) : row) } : { date: ymd(today), merchant: '', amount: '', currency: 'KRW', rate: '', method: '현금', category: '외식', kind: 'spend', trip: '' };
+  lgCtx = { id: id || 'm' + Date.now().toString(36), manual, it, row };
+  $('#sheetTitle').textContent = !row ? '직접 입력' : manual ? '직접 입력 수정' : '내역 바로잡기';
+  $('#sheetDel').hidden = !(row && manual);
+  const catOpts = Object.keys(LG_CATS).map(k => `<button type="button" class="opt ${(it.category || '기타') === k ? 'on' : ''}" data-lcat="${k}">${LG_CATS[k][0]} ${k}</button>`).join('');
+  const kinds = manual ? [['spend', '실지출'], ['asset', '저축·자산이동']] : [['spend', '실지출'], ['asset', '저축·자산이동'], ['excluded', '제외'], ['dup', '중복']];
+  const kindNow = row ? row.kind : it.kind || 'spend';
+  const kindOpts = kinds.map(([k, l]) => `<button type="button" class="opt ${kindNow === k ? 'on' : ''}" data-lkind="${k}">${l}</button>`).join('');
+  $('#sheetBody').innerHTML = manual ? `
+    <label class="fl">날짜</label><input class="fi" type="date" name="date" value="${esc(it.date)}" required>
+    <label class="fl">내용</label><input class="fi" name="merchant" placeholder="예: 나고야 라멘, 택시비" value="${esc(it.merchant || '')}" required>
+    <label class="fl">금액</label><div class="frow"><input class="fi" name="amount" inputmode="decimal" placeholder="0" value="${esc(it.original ?? it.amount)}" required>
+      <div class="opts" id="curOpts" style="flex:none;flex-wrap:nowrap">${['KRW', 'JPY', 'USD'].map(c => `<button type="button" class="opt ${(it.currency || 'KRW') === c ? 'on' : ''}" data-cur="${c}">${c === 'KRW' ? '원' : c === 'JPY' ? '엔' : '달러'}</button>`).join('')}</div></div>
+    <div id="fxRow" ${(it.currency || 'KRW') === 'KRW' ? 'hidden' : ''}><label class="fl">환율 (1<span id="fxUnit">${it.currency === 'USD' ? '달러' : '엔'}</span>당 원)</label><input class="fi" name="rate" inputmode="decimal" placeholder="환전할 때 받은 환율" value="${esc(it.rate || '')}"><div class="fx" id="fxOut"></div></div>
+    <label class="fl">결제 수단</label><div class="opts" id="mOpts">${['현금', '카드', '계좌이체'].map(m => `<button type="button" class="opt ${(it.method || '현금') === m ? 'on' : ''}" data-lm="${m}">${m}</button>`).join('')}</div>
+    <label class="fl">구분</label><div class="opts" id="kOpts">${kindOpts}</div>
+    <label class="fl">카테고리</label><div class="opts" id="cOpts">${catOpts}</div>
+    <label class="fl">여행 경비</label><input class="fi" name="trip" placeholder="여행 이름 (예: 1월 나고야 여행) · 비우면 일반 지출" value="${esc(it.trip || '')}">`
+  : `
+    <p style="margin:0 0 6px;font-size:14px"><b>${esc(row.merchant)}</b><br><span style="color:var(--sub);font-size:13px">${esc(row.origin)} · ${esc(row.date)} · ${won(Math.abs(row.amount))}원</span></p>
+    <label class="fl">구분</label><div class="opts" id="kOpts">${kindOpts}</div>
+    <label class="fl">카테고리</label><div class="opts" id="cOpts">${catOpts}</div>
+    <p class="fx">원래 내역은 그대로 두고, 이 기기에서만 구분·카테고리를 바꿔요. <button type="button" id="lgOvReset" style="text-decoration:underline;color:var(--sub)">원래대로</button></p>`;
+  $('#sheetBg').classList.add('on'); sheetCtx = { kind: 'ledger' };
+  updFx();
+}
+function updFx(){
+  const out = document.getElementById('fxOut'); if (!out) return;
+  const a = parseFloat(($('#sheet [name=amount]') || {}).value), r = parseFloat(($('#sheet [name=rate]') || {}).value);
+  out.textContent = a && r ? `≈ ${won(a * r)}원으로 계산돼요` : '';
+}
+function saveLedgerSheet(){
+  const f = new FormData($('#sheet')), v = k => (f.get(k) || '').toString().trim();
+  const on = sel => (document.querySelector(sel + ' .opt.on') || {}).dataset || {};
+  if (lgCtx.manual){
+    const cur = on('#curOpts').cur || 'KRW', raw = parseFloat(v('amount').replace(/,/g, ''));
+    if (!v('merchant') || !raw) return alert('내용과 금액을 넣어 주세요');
+    let amount = raw, fx = '';
+    if (cur !== 'KRW'){ const rate = parseFloat(v('rate')); if (!rate) return alert('환율을 넣어 주세요'); amount = Math.round(raw * rate); fx = `${raw.toLocaleString()}${cur === 'JPY' ? '엔' : '달러'} × ${rate}`; }
+    const item = { id: lgCtx.id, date: v('date') || ymd(today), merchant: v('merchant'), amount, original: raw, currency: cur, rate: cur === 'KRW' ? '' : v('rate'), fx,
+      method: on('#mOpts').lm || '현금', kind: on('#kOpts').lkind || 'spend', category: on('#cOpts').lcat || '기타', trip: v('trip') };
+    const list = lgManual(), i = list.findIndex(m => m.id === item.id);
+    if (i >= 0) list[i] = item; else list.push(item);
+    store.set('ledgerManual', list);
+    lgMonth = item.date.slice(0, 7);
+  } else {
+    const ov = lgOverride(); ov[lgCtx.id] = { kind: on('#kOpts').lkind, category: on('#cOpts').lcat }; store.set('ledgerOverride', ov);
+  }
+  closeSheet(); renderLedger();
+}
+
+/* ---------- 화면 전환 ---------- */
+function setMode(m){
+  const led = m === 'ledger';
+  document.querySelectorAll('.mode button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+  $('#office').hidden = led; $('#ledgerView').hidden = !led;
+  store.set('mode', m);
+  if (led && !ledgerRaw) loadLedger(); else if (led) renderLedger();
+  if (location.hash !== (led ? '#ledger' : '')) history.replaceState(null, '', led ? '#ledger' : location.pathname);
+}
+document.addEventListener('click', e => {
+  const md = e.target.closest('[data-mode]'); if (md){ setMode(md.dataset.mode); window.scrollTo({ top: 0 }); return; }
+  if (!$('#ledgerView').hidden){
+    const t = e.target;
+    if (t.closest('#lgPrev') || t.closest('#lgNext')){ const [y, m] = lgMonth.split('-').map(Number); const d = new Date(y, m - 1 + (t.closest('#lgPrev') ? -1 : 1), 1); lgMonth = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`; return renderLedger(); }
+    const bm = t.closest('[data-lmonth]'); if (bm){ lgMonth = bm.dataset.lmonth; return renderLedger(); }
+    const sr = t.closest('[data-lsrc]'); if (sr){ lgSrcSel = sr.dataset.lsrc; return renderLedger(); }
+    const fl = t.closest('[data-lflt]'); if (fl){ lgFltSel = fl.dataset.lflt; return renderLedger(); }
+    if (t.closest('[data-ladd]')) return openLedgerSheet();
+    const tx = t.closest('[data-ltx]'); if (tx) return openLedgerSheet(tx.dataset.ltx);
+    if (t.closest('#lgSampleTg')){ lgHideSample = !lgHideSample; store.set('lgHideSample', lgHideSample); lgMonth = null; return renderLedger(); }
+  }
+});
+$('#sheetBody').addEventListener('click', e => {
+  if (!lgCtx || !sheetCtx || sheetCtx.kind !== 'ledger') return;
+  const one = (sel, el) => document.querySelectorAll(sel + ' .opt').forEach(b => b.classList.toggle('on', b === el));
+  const c = e.target.closest('[data-lcat]'); if (c) return one('#cOpts', c);
+  const k = e.target.closest('[data-lkind]'); if (k) return one('#kOpts', k);
+  const m = e.target.closest('[data-lm]'); if (m) return one('#mOpts', m);
+  const cu = e.target.closest('[data-cur]'); if (cu){ one('#curOpts', cu); $('#fxRow').hidden = cu.dataset.cur === 'KRW'; $('#fxUnit').textContent = cu.dataset.cur === 'USD' ? '달러' : '엔'; return updFx(); }
+  if (e.target.closest('#lgOvReset')){ const ov = lgOverride(); delete ov[lgCtx.id]; store.set('ledgerOverride', ov); closeSheet(); renderLedger(); }
+});
+$('#sheetBody').addEventListener('input', () => { if (sheetCtx && sheetCtx.kind === 'ledger') updFx(); });
+$('#lgUnlock').onclick = async () => { const ok = await unlockLedger($('#lgPw').value, $('#lgPwKeep').checked); $('#lgPwErr').hidden = ok; };
+$('#lgPw').addEventListener('keydown', e => { if (e.key === 'Enter') $('#lgUnlock').click(); });
+$('#lgBackup').onclick = async () => {
+  const txt = JSON.stringify(lgManual(), null, 1);
+  try{ await navigator.clipboard.writeText(txt); alert('직접 입력한 내역을 복사했어요. 채팅에 붙여 주면 가계부 파일에도 넣어 둘게요.'); }
+  catch(e){ prompt('아래 내용을 복사해 주세요', txt); }
+};
+$('#lgResetManual').onclick = () => { if (confirm('이 기기에 직접 입력한 가계부 내역을 모두 지울까요?')){ store.set('ledgerManual', []); renderLedger(); } };
+
 showTab(store.get('tab','today'));
+setMode(location.hash === '#ledger' ? 'ledger' : 'office');
 load();
 setInterval(() => { tick(); renderRoom(); }, 20000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !sheetCtx) load(); });

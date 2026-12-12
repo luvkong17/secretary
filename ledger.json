@@ -1,0 +1,45 @@
+{
+  "updatedAt": "2026-12-12",
+  "note": "sample:true 인 내역은 예시예요. 실제 통장·카드 내역이 들어오면 지워요.",
+  "rules": {
+    "dedupeDays": 3,
+    "cardPaymentKeywords": ["카드대금", "카드결제", "결제대금", "신한카드", "현대카드", "삼성카드", "국민카드", "KB카드", "롯데카드", "하나카드", "우리카드", "BC카드", "비씨카드", "NH카드", "농협카드"],
+    "assetKeywords": ["청약", "연금저축", "ISA", "환전", "외화", "계좌간", "계좌 간", "송금", "본인이체", "내계좌", "적금"]
+  },
+  "transactions": [
+    { "id": "s01", "sample": true, "date": "2026-12-01", "source": "bank", "sourceName": "주거래통장", "type": "in", "merchant": "급여", "amount": 3850000, "category": "수입" },
+    { "id": "s02", "sample": true, "date": "2026-12-02", "source": "bank", "sourceName": "주거래통장", "merchant": "주택청약 자동이체", "amount": 100000 },
+    { "id": "s03", "sample": true, "date": "2026-12-02", "source": "bank", "sourceName": "주거래통장", "merchant": "연금저축 자동이체", "amount": 300000 },
+    { "id": "s04", "sample": true, "date": "2026-12-03", "source": "bank", "sourceName": "주거래통장", "merchant": "ISA 계좌 입금", "amount": 200000 },
+    { "id": "s05", "sample": true, "date": "2026-12-05", "source": "bank", "sourceName": "주거래통장", "merchant": "관리비 자동이체", "amount": 132000, "category": "공과금" },
+    { "id": "s06", "sample": true, "date": "2026-12-05", "source": "bank", "sourceName": "주거래통장", "merchant": "휴대폰 요금", "amount": 59000, "category": "통신" },
+    { "id": "s07", "sample": true, "date": "2026-12-08", "source": "bank", "sourceName": "주거래통장", "merchant": "엔화 환전", "amount": 300000 },
+    { "id": "s08", "sample": true, "date": "2026-12-10", "source": "bank", "sourceName": "주거래통장", "merchant": "신한카드 결제대금", "amount": 412300 },
+    { "id": "s09", "sample": true, "date": "2026-12-10", "source": "bank", "sourceName": "주거래통장", "merchant": "현대카드 결제대금", "amount": 186500 },
+    { "id": "s10", "sample": true, "date": "2026-12-11", "source": "bank", "sourceName": "주거래통장", "merchant": "계좌간 송금 (비상금 통장)", "amount": 150000 },
+
+    { "id": "s20", "sample": true, "date": "2026-12-01", "source": "card", "sourceName": "신한카드", "merchant": "동네 카페", "amount": 5800, "category": "카페" },
+    { "id": "s21", "sample": true, "date": "2026-12-02", "source": "card", "sourceName": "신한카드", "merchant": "점심 식당", "amount": 11000, "category": "외식" },
+    { "id": "s22", "sample": true, "date": "2026-12-03", "source": "card", "sourceName": "신한카드", "merchant": "네이버페이", "amount": 32900 },
+    { "id": "s23", "sample": true, "date": "2026-12-04", "source": "card", "sourceName": "신한카드", "merchant": "쿠팡", "amount": 27400 },
+    { "id": "s24", "sample": true, "date": "2026-12-06", "source": "card", "sourceName": "신한카드", "merchant": "마트", "amount": 48600, "category": "식료품" },
+    { "id": "s25", "sample": true, "date": "2026-12-07", "source": "card", "sourceName": "신한카드", "merchant": "필라테스 스튜디오", "amount": 90000, "category": "건강" },
+    { "id": "s26", "sample": true, "date": "2026-12-09", "source": "card", "sourceName": "신한카드", "merchant": "점심 식당 (취소)", "amount": -11000, "category": "외식" },
+    { "id": "s27", "sample": true, "date": "2026-12-09", "source": "card", "sourceName": "현대카드", "merchant": "지하철·버스", "amount": 45600, "category": "교통" },
+    { "id": "s28", "sample": true, "date": "2026-12-10", "source": "card", "sourceName": "현대카드", "merchant": "네이버페이", "amount": 19800 },
+    { "id": "s29", "sample": true, "date": "2026-12-11", "source": "card", "sourceName": "현대카드", "merchant": "서점", "amount": 16200, "category": "도서·교육" },
+
+    { "id": "s40", "sample": true, "date": "2026-12-03", "source": "naverpay", "sourceName": "네이버페이", "merchant": "겨울 니트 (네이버 주문)", "amount": 32900, "category": "패션" },
+    { "id": "s41", "sample": true, "date": "2026-12-10", "source": "naverpay", "sourceName": "네이버페이", "merchant": "핸드크림 세트 (네이버 주문)", "amount": 19800, "category": "생활" },
+    { "id": "s42", "sample": true, "date": "2026-12-04", "source": "coupang", "sourceName": "쿠팡", "merchant": "생수·휴지 (쿠팡 주문)", "amount": 27400, "category": "생활" },
+    { "id": "s43", "sample": true, "date": "2026-12-08", "source": "coupang", "sourceName": "쿠팡", "merchant": "비타민 (쿠팡 주문 · 쿠페이머니)", "amount": 18900, "category": "건강" },
+
+    { "id": "s60", "sample": true, "date": "2026-11-03", "source": "card", "sourceName": "신한카드", "merchant": "점심 식당", "amount": 12000, "category": "외식" },
+    { "id": "s61", "sample": true, "date": "2026-11-12", "source": "card", "sourceName": "신한카드", "merchant": "마트", "amount": 64200, "category": "식료품" },
+    { "id": "s62", "sample": true, "date": "2026-11-18", "source": "card", "sourceName": "현대카드", "merchant": "지하철·버스", "amount": 52300, "category": "교통" },
+    { "id": "s63", "sample": true, "date": "2026-11-24", "source": "card", "sourceName": "신한카드", "merchant": "도쿄 여행 숙소", "amount": 348000, "category": "여행·레저" },
+    { "id": "s64", "sample": true, "date": "2026-11-05", "source": "bank", "sourceName": "주거래통장", "merchant": "관리비 자동이체", "amount": 128000, "category": "공과금" },
+    { "id": "s65", "sample": true, "date": "2026-11-02", "source": "bank", "sourceName": "주거래통장", "merchant": "연금저축 자동이체", "amount": 300000 },
+    { "id": "s66", "sample": true, "date": "2026-11-01", "source": "bank", "sourceName": "주거래통장", "type": "in", "merchant": "급여", "amount": 3850000, "category": "수입" }
+  ]
+}
