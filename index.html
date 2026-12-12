@@ -6,9 +6,9 @@
 <title>비서실</title>
 <meta name="theme-color" content="#F8F5EC">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="비서실">
@@ -32,7 +32,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .avatar{width:56px;height:56px;border-radius:50%;background:var(--sky);overflow:hidden;flex:none;
   box-shadow:0 0 0 3px #fff,0 4px 12px rgba(95,149,248,.35)}
-.avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:scale(1.45);transform-origin:50% 58%}
+.avatar{background:linear-gradient(#8DB6FF,#5F95F8)}.avatar img{width:100%;height:100%;object-fit:contain;transform:scale(1.02) translateY(3%)}
 .head h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.03em}
 .head p{margin:2px 0 0;font-size:13px;color:var(--sub)}
 .clock{margin-left:auto;text-align:right;flex:none}
@@ -42,7 +42,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 /* hero */
 .hero{position:relative;background:var(--sky);border-radius:28px;padding:16px 16px 16px 128px;min-height:132px;
   overflow:hidden;color:#fff;display:flex;align-items:center}
-.hero img{position:absolute;left:-6px;bottom:-14px;width:150px;animation:bob 3s ease-in-out infinite}
+.hero img{position:absolute;left:4px;bottom:-6px;width:128px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.12));animation:bob 3s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-4px)}}
 .cloud{position:absolute;background:rgba(255,255,255,.28);border-radius:99px;height:14px}
 .cloud.c1{width:54px;top:16px;right:22px}.cloud.c2{width:34px;top:36px;right:64px;height:10px}
@@ -147,7 +147,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 <body>
 <div class="wrap">
   <header class="head">
-    <div class="avatar"><img src="duck.gif" alt=""></div>
+    <div class="avatar"><img src="duck.png" alt=""></div>
     <div>
       <h1 id="title">비서실</h1>
       <p id="subtitle">불러오는 중…</p>
@@ -157,7 +157,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 
   <section class="hero">
     <span class="cloud c1"></span><span class="cloud c2"></span>
-    <img src="duck.gif" alt="">
+    <img src="duck.png" alt="">
     <div class="bubble"><em id="greet">안녕하세요</em><span id="message">오늘도 같이 챙겨요!</span></div>
   </section>
 
