@@ -1,6 +1,6 @@
 {
   "owner": "연둥",
-  "assistant": "꽥 비서",
+  "assistant": "곽 비서",
   "updatedAt": "2026-12-12",
   "message": "오늘도 하나씩 차근차근 같이 챙겨요 🫧",
 
@@ -14,11 +14,13 @@
   ],
 
   "routines": [
-    { "id": "briefing", "emoji": "☀️", "title": "아침 브리핑 확인", "note": "날씨와 대기질만, 짧게", "time": "08:00" }
+    { "id": "briefing", "emoji": "☀️", "title": "아침 브리핑 확인", "note": "날씨와 대기질만, 짧게", "time": "08:00" },
+    { "id": "duolingo", "emoji": "🦉", "title": "듀오링고 일본어", "note": "10분 이상 스터디", "time": "09:15" }
   ],
 
   "schedule": [
     { "title": "아침 브리핑", "emoji": "☀️", "time": "08:00", "repeat": "daily", "note": "서울 날씨·대기질" },
+    { "title": "듀오링고 일본어 스터디", "emoji": "🦉", "time": "09:15", "repeat": "daily", "note": "10분 이상" },
     { "title": "출근",       "emoji": "🏢", "time": "10:00", "repeat": "weekly", "days": [1, 2, 3, 4, 5] },
     { "title": "퇴근",       "emoji": "🏠", "time": "19:00", "repeat": "weekly", "days": [1, 2, 3, 4, 5] },
     { "title": "일본 여행 (나고야, 검토 중)", "emoji": "✈️", "start": "2027-01-19", "end": "2027-01-21", "note": "항공권 알아보는 중" }
