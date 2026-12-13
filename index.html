@@ -1326,5 +1326,10 @@ load();
 setInterval(() => { tick(); renderRoom(); }, 20000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !sheetCtx) load(); });
 </script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+}
+</script>
 </body>
 </html>
